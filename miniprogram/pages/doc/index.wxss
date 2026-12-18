@@ -1,0 +1,51 @@
+.doc-page {
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 24rpx 32rpx 60rpx;
+}
+
+.doc-card {
+  padding: 36rpx 30rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(18, 22, 28, 0.05);
+}
+
+.doc-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.doc-date {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: var(--muted);
+}
+
+.section {
+  margin-top: 32rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.paragraph {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: #555b63;
+}

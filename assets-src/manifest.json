@@ -1,0 +1,426 @@
+{
+  "store": {
+    "icon": "store/rich.png"
+  },
+  "vehicleBrands": [
+    {
+      "name": "xiaomi",
+      "nameEn": "XIAOMI",
+      "sort": 0,
+      "models": [
+        {
+          "name": "YU7",
+          "description": "御风而行",
+          "image": "cars/yu7.jpg",
+          "sort": 0
+        },
+        {
+          "name": "新一代 SU7",
+          "description": "从容新一代",
+          "image": "cars/new-su7.jpg",
+          "sort": 1
+        },
+        {
+          "name": "SU7 Ultra",
+          "description": "自信驾驭强大",
+          "image": "cars/su7-ultra.jpg",
+          "sort": 2
+        }
+      ]
+    },
+    {
+      "name": "skynomad",
+      "nameEn": "SKYNOMAD",
+      "sort": 1,
+      "models": [
+        {
+          "name": "N90",
+          "description": "大型旗舰增程SUV",
+          "image": "cars/n90.jpg",
+          "sort": 0
+        },
+        {
+          "name": "N70",
+          "description": "中大型五座增程SUV",
+          "image": "cars/n70.jpg",
+          "sort": 1
+        }
+      ]
+    }
+  ],
+  "productBrands": [
+    {
+      "name": "强生",
+      "logo": "brands/johnson.png",
+      "sort": 0
+    },
+    {
+      "name": "威固",
+      "logo": "brands/v-kool.png",
+      "sort": 1
+    },
+    {
+      "name": "伊士曼",
+      "logo": "brands/eastman.png",
+      "sort": 2
+    },
+    {
+      "name": "AX",
+      "logo": "brands/ax.png",
+      "sort": 3
+    },
+    {
+      "name": "UPPF",
+      "logo": "brands/uppf.png",
+      "sort": 4
+    },
+    {
+      "name": "one fans",
+      "logo": "brands/onefans.png",
+      "sort": 5
+    },
+    {
+      "name": "CERCEF",
+      "logo": "brands/cercef.png",
+      "sort": 6
+    },
+    {
+      "name": "3W",
+      "logo": "brands/3w.png",
+      "sort": 7
+    },
+    {
+      "name": "固特异",
+      "logo": "brands/goodyear.png",
+      "sort": 8
+    },
+    {
+      "name": "威威",
+      "logo": "brands/weiwei.png",
+      "sort": 9
+    },
+    {
+      "name": "鑫宏宝",
+      "logo": "brands/xinhongbao.png",
+      "sort": 10
+    },
+    {
+      "name": "车绒宝",
+      "logo": "brands/cherongbao.png",
+      "sort": 11
+    },
+    {
+      "name": "TuYA jingi",
+      "logo": "brands/tuya.png",
+      "sort": 12
+    }
+  ],
+  "serviceTypes": [
+    {
+      "name": "窗膜",
+      "slogan": "隔热防晒 视野在线",
+      "intro": "隔热降温不闷车，雨夜行车视野依旧清晰。",
+      "image": "services/window.jpg",
+      "sort": 0,
+      "brands": [
+        {
+          "name": "强生",
+          "recommend": "美国老牌窗膜，隔热持久、视野清晰，性价比突出，家用车首选。",
+          "sort": 0
+        },
+        {
+          "name": "威固",
+          "recommend": "高端窗膜代表，隔热性能强悍、视野通透，品质稳定，高端车常用。",
+          "sort": 1
+        }
+      ]
+    },
+    {
+      "name": "车衣",
+      "slogan": "隐形护甲 原漆如新",
+      "intro": "抗剐蹭防飞石，日常小磕碰也护住原厂漆。",
+      "image": "services/coat.jpg",
+      "sort": 1,
+      "brands": [
+        {
+          "name": "威固",
+          "recommend": "高端车衣，抗黄变耐候，自修复快，漆面持久如新，豪华车常选。",
+          "sort": 0
+        },
+        {
+          "name": "伊士曼",
+          "recommend": "国际大厂出品，韧性好、自修复强，品质背书硬，高端车衣优选。",
+          "sort": 1
+        },
+        {
+          "name": "AX",
+          "recommend": "颜色选择丰富，质感亮眼，改色车衣两相宜，年轻车主热门之选。",
+          "sort": 2
+        },
+        {
+          "name": "UPPF",
+          "recommend": "专注隐形车衣，高透亮、自修复快，质保稳定，保护原漆更安心。",
+          "sort": 3
+        }
+      ]
+    },
+    {
+      "name": "改色",
+      "slogan": "随心改色 出街有型",
+      "intro": "颜色质感随心挑，不伤原漆，随时想换就换。",
+      "image": "services/color.jpg",
+      "sort": 2,
+      "brands": [
+        {
+          "name": "AX",
+          "recommend": "色系丰富、质感细腻，施工服帖不翘边，出片好看，热门之选。",
+          "sort": 0
+        },
+        {
+          "name": "one fans",
+          "recommend": "主打潮流个性色，颜色大胆、出片率高，年轻车主改色首选。",
+          "sort": 1
+        },
+        {
+          "name": "CERCEF",
+          "recommend": "高性价比改色品牌，色号丰富、施工服帖，预算有限也能出效果。",
+          "sort": 2
+        }
+      ]
+    },
+    {
+      "name": "脚垫",
+      "slogan": "服帖防水 一擦即净",
+      "intro": "全包围贴合不卡踏板，泥水污渍一擦即净。",
+      "image": "services/mats.jpg",
+      "sort": 3,
+      "brands": [
+        {
+          "name": "3W",
+          "recommend": "专车定制贴合度高，易清洁无异味，设计感在线，年轻车主爱选。",
+          "sort": 0
+        },
+        {
+          "name": "固特异",
+          "recommend": "轮胎大牌品质背书，耐磨耐脏易打理，版型贴合稳，家用放心。",
+          "sort": 1
+        },
+        {
+          "name": "威威",
+          "recommend": "老牌脚垫厂家，版型准、做工扎实，耐用省心，家用车口碑稳。",
+          "sort": 2
+        },
+        {
+          "name": "鑫宏宝",
+          "recommend": "专车专用版型准，贴合不卡踏板，性价比高、供货稳定。",
+          "sort": 3
+        },
+        {
+          "name": "车绒宝",
+          "recommend": "绒面脚感舒适，静音耐脏好打理，家用车常选，性价比不错。",
+          "sort": 4
+        }
+      ]
+    },
+    {
+      "name": "地板",
+      "slogan": "一体铺装 清爽省心",
+      "intro": "专车定制贴合不翘边，日常脏了一擦就干净。",
+      "image": "services/floor.jpg",
+      "sort": 4,
+      "brands": [
+        {
+          "name": "TuYA jingi",
+          "recommend": "专车定制地板，版型服帖不翘边，耐磨易打理，质感在线。",
+          "sort": 0
+        }
+      ]
+    },
+    {
+      "name": "小配件",
+      "slogan": "小件大用 细节拉满",
+      "intro": "香氛收纳遮阳帘，花小钱把用车幸福感拉满。",
+      "image": "services/accessory.jpg",
+      "sort": 5,
+      "brands": [
+        {
+          "name": "3W",
+          "recommend": "设计在线、做工精细，实用与颜值兼具，小件也能提升用车体验。",
+          "sort": 0
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "威固汽车玻璃膜VK70前挡凌光侧后",
+      "serviceType": "窗膜",
+      "brand": "威固",
+      "price": 387500,
+      "priceNote": "",
+      "recommend": "隔热和防晒效果突出，贴膜后车内温度明显下降，视线清晰夜间无眩光，隐私保护优异。",
+      "description": "威固 VK70 前挡搭配凌光侧后挡，隔热与清晰视野兼顾，适合小米车型前挡与侧后挡装贴。",
+      "tips": "由于部分车型玻璃尺寸较大，请开车到店联系门店专业人员，以免出现膜料不够的情况。",
+      "discounts": [
+        "尊享9折优惠价",
+        "免费洗车及24项全车检查"
+      ],
+      "cases": [
+        {
+          "image": "cases/1.jpg",
+          "caption": "专业施工，细节处处到位"
+        },
+        {
+          "image": "cases/2.jpg",
+          "caption": "认真贴膜，做好每个细节"
+        },
+        {
+          "image": "cases/3.jpg",
+          "caption": "贴上安心膜，静享好风景"
+        },
+        {
+          "image": "cases/4.jpg",
+          "caption": "选对好膜，爱车更显质感"
+        }
+      ],
+      "specs": [
+        {
+          "label": "品牌",
+          "value": "威固（V-KOOL）"
+        },
+        {
+          "label": "商品编号",
+          "value": "10021035313838"
+        },
+        {
+          "label": "前挡透光率",
+          "value": "71%"
+        },
+        {
+          "label": "侧后挡透光率",
+          "value": "71%"
+        },
+        {
+          "label": "前挡太阳能总阻隔率",
+          "value": "55%"
+        },
+        {
+          "label": "侧后挡太阳能总阻隔率",
+          "value": "55%"
+        },
+        {
+          "label": "内反光率",
+          "value": "9%"
+        },
+        {
+          "label": "颜色",
+          "value": "深色"
+        },
+        {
+          "label": "紫外线阻隔率",
+          "value": "99.9%"
+        },
+        {
+          "label": "核心卖点",
+          "value": "超强隔热"
+        },
+        {
+          "label": "世界窗膜协会",
+          "value": "会员品牌"
+        },
+        {
+          "label": "适用车型",
+          "value": "轿车"
+        },
+        {
+          "label": "适用位置",
+          "value": "前挡"
+        }
+      ],
+      "detailBlocks": [
+        {
+          "type": "image",
+          "image": "product/detail/01.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/02.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/03.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/04.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/05.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/06.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/07.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/08.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/09.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/10.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/11.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/12.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/13.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/14.jpg",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "image": "product/detail/15.jpg",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "text": "由于部分车型玻璃尺寸较大，请开车到店联系门店专业人员，以免出现膜料不够的情况。"
+        }
+      ],
+      "relatedBlocks": [],
+      "sort": 0,
+      "status": 1
+    }
+  ]
+}

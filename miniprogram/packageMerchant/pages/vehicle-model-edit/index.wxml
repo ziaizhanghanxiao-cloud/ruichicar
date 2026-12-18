@@ -1,0 +1,100 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="{{pageTitle}}" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载车型…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="车型加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="retryLoad"
+  />
+
+  <block wx:else>
+    <view class="m-section fade-up">
+      <view class="brand-chip">
+        <image class="brand-chip-icon" src="/assets/icons/car-dark.png" />
+        <text class="brand-chip-text">所属品牌：{{brandName}}</text>
+      </view>
+      <view class="m-divider"></view>
+
+      <view class="m-field {{errors.name ? 'm-field-error' : ''}}" id="field-name">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>车型名称</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.name}}"
+          data-field="name"
+          bindinput="onInput"
+          placeholder="如 YU7 / N90"
+          placeholder-class="m-input-placeholder"
+          maxlength="64"
+        />
+        <view class="m-error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+      </view>
+
+      <view class="m-field {{errors.description ? 'm-field-error' : ''}}" id="field-description">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>车型描述</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.description}}"
+          data-field="description"
+          bindinput="onInput"
+          placeholder="如 御风而行"
+          placeholder-class="m-input-placeholder"
+          maxlength="80"
+        />
+        <view class="m-row-between field-foot">
+          <view class="m-error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+          <text class="counter">{{descriptionCount}}/80</text>
+        </view>
+        <view class="m-hint">展示在客户端首页车型大字下方的一句描述</view>
+      </view>
+
+      <view class="m-field {{errors.image ? 'm-field-error' : ''}}" id="field-image">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>车型图片</text>
+        </view>
+        <image-picker id="cover-picker" value="{{images}}" max="{{1}}" as="staff" bind:change="onImageChange" />
+        <view class="m-error-text" wx:if="{{errors.image}}">{{errors.image}}</view>
+        <view class="m-hint">必填。客户端首页大图使用该图片，建议使用横向车身图</view>
+      </view>
+
+      <view class="m-field {{errors.sort ? 'm-field-error' : ''}}" id="field-sort">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>排序</text>
+        </view>
+        <input
+          class="m-input"
+          type="number"
+          value="{{form.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+          placeholder="数字越小越靠前"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.sort}}">{{errors.sort}}</view>
+        <view class="m-hint">同一品牌下按排序升序展示</view>
+      </view>
+    </view>
+
+    <view class="m-bottom-space"></view>
+    <view class="m-bottom-bar">
+      <view class="m-btn m-btn-primary m-flex-1 {{saving ? 'is-loading' : ''}}" bindtap="onSave" hover-class="save-hover">
+        <view class="btn-spinner" wx:if="{{saving}}"></view>
+        <text>{{saving ? '保存中…' : '保存车型'}}</text>
+      </view>
+    </view>
+  </block>
+</view>
+

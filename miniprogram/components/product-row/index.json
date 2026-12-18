@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "media-image": "/components/media-image/index",
+    "price-text": "/components/price-text/index"
+  }
+}

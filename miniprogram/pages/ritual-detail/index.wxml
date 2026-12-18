@@ -1,0 +1,55 @@
+<view class="detail-page">
+  <nav-bar back title="套餐详情" />
+
+  <block wx:if="{{loading}}">
+    <view class="article">
+      <view class="skeleton sk-title"></view>
+      <view class="skeleton sk-line"></view>
+      <view class="skeleton sk-line"></view>
+      <view class="skeleton sk-image"></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{loadError}}">
+    <view class="state-wrap">
+      <empty-state icon="refresh" title="套餐详情加载失败" desc="{{loadError}}" actionText="重新加载" bind:action="onRetry" />
+    </view>
+  </block>
+
+  <block wx:elif="{{!hasContent}}">
+    <view class="state-wrap">
+      <empty-state icon="doc" title="详情准备中" desc="商家正在完善这个套餐的介绍，请稍后再来看看。" />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="article">
+      <text class="detail-title">{{title}}</text>
+      <view class="title-rule"></view>
+
+      <block wx:for="{{blocks}}" wx:key="key">
+        <view wx:if="{{item.type === 'heading'}}" class="block-heading">{{item.text}}</view>
+        <view wx:elif="{{item.type === 'paragraph'}}" class="block-paragraph">{{item.text}}</view>
+        <view wx:elif="{{item.type === 'list'}}" class="block-list">
+          <view class="list-item" wx:for="{{item.items}}" wx:for-item="line" wx:key="*this">
+            <view class="list-dot"></view>
+            <text class="list-text">{{line}}</text>
+          </view>
+        </view>
+        <view wx:elif="{{item.type === 'image' && item.displayUrl}}" class="block-image">
+          <image
+            class="content-image"
+            src="{{item.displayUrl}}"
+            mode="widthFix"
+            data-url="{{item.displayUrl}}"
+            bindtap="onPreviewImage"
+          />
+          <text class="image-caption" wx:if="{{item.caption}}">{{item.caption}}</text>
+        </view>
+        <view wx:elif="{{item.type === 'divider'}}" class="block-divider"></view>
+      </block>
+
+      <view class="article-foot">以上内容由商家提供，具体以到店方案为准。</view>
+    </view>
+  </block>
+</view>

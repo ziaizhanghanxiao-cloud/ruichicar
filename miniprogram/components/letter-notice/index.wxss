@@ -1,0 +1,475 @@
+.ln {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.ln-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(18, 16, 13, 0.58);
+  animation: maskIn 220ms ease both;
+}
+
+.ln-stage {
+  position: relative;
+  width: 640rpx;
+  max-width: 100%;
+  z-index: 2;
+}
+
+.ln-close {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  z-index: 20;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(18, 16, 13, 0.16);
+}
+
+.ln-close-hover {
+  opacity: 0.72;
+}
+
+.ln-close-x {
+  margin-top: -4rpx;
+  color: #2a2620;
+  font-size: 42rpx;
+  line-height: 1;
+  font-weight: 300;
+}
+
+/* ---------- 信封 ---------- */
+.env-scene {
+  padding-top: 42rpx;
+  animation: envIn 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.env {
+  position: relative;
+  width: 560rpx;
+  height: 390rpx;
+  margin: 0 auto;
+  perspective: 1200rpx;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  border-radius: 22rpx;
+  box-shadow: 0 26rpx 60rpx rgba(16, 13, 9, 0.24);
+}
+
+.env-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 22rpx;
+  background: linear-gradient(155deg, #f7f1e6 0%, #eee4d5 100%);
+}
+
+.env-letter {
+  position: absolute;
+  left: 50%;
+  top: 170rpx;
+  width: 452rpx;
+  height: 292rpx;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 30rpx 34rpx;
+  border-radius: 20rpx;
+  background: #fdfaf4;
+  box-shadow: 0 8rpx 24rpx rgba(44, 33, 20, 0.08);
+  transform: translateX(-50%) translateY(46rpx) rotate(-1deg);
+  transition: transform 680ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.env-letter-kicker {
+  display: block;
+  font-size: 17rpx;
+  letter-spacing: 4rpx;
+  color: #b26035;
+}
+
+.env-letter-title {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #1f1a15;
+}
+
+.env-letter-rule {
+  width: 62rpx;
+  height: 4rpx;
+  margin: 20rpx 0 18rpx;
+  background: #f25e0d;
+  border-radius: 4rpx;
+}
+
+.env-letter-sub {
+  font-size: 23rpx;
+  color: #7a6b5b;
+}
+
+.env-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 238rpx;
+  z-index: 3;
+  border-radius: 0 0 22rpx 22rpx;
+  background: linear-gradient(170deg, #f8f0e3 0%, #ece0cf 100%);
+}
+
+.env-fold {
+  position: absolute;
+  bottom: 0;
+  z-index: 4;
+  width: 0;
+  height: 0;
+}
+
+.env-fold-left {
+  left: 0;
+  border-bottom: 240rpx solid #f1e7d9;
+  border-right: 278rpx solid transparent;
+}
+
+.env-fold-right {
+  right: 0;
+  border-bottom: 240rpx solid #ede1d0;
+  border-left: 278rpx solid transparent;
+}
+
+.env-flap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 6;
+  width: 0;
+  height: 0;
+  border-left: 280rpx solid transparent;
+  border-right: 280rpx solid transparent;
+  border-top: 220rpx solid #f0e5d5;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotateX(0deg);
+  transition: transform 680ms cubic-bezier(0.4, 0.05, 0.2, 1), opacity 300ms ease 420ms;
+  backface-visibility: hidden;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 156rpx;
+  z-index: 9;
+  width: 110rpx;
+  height: 110rpx;
+  margin-left: -55rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #1d1a17;
+  border: 4rpx solid rgba(242, 94, 13, 0.72);
+  box-shadow: 0 10rpx 28rpx rgba(18, 14, 10, 0.28), 0 0 0 8rpx rgba(29, 26, 23, 0.08);
+  transition: transform 360ms ease, opacity 300ms ease;
+}
+
+.env-seal-hover {
+  transform: scale(1.05);
+}
+
+.env-seal-brand {
+  font-size: 27rpx;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+  color: #ffffff;
+  font-style: italic;
+}
+
+.env-seal-sub {
+  margin-top: 8rpx;
+  font-size: 13rpx;
+  line-height: 1;
+  letter-spacing: 1rpx;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.env-tip {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 1rpx;
+}
+
+.env-tip.is-loading {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.env-scene.is-opening .env-flap {
+  transform: translateX(-50%) rotateX(178deg);
+  opacity: 0.18;
+}
+
+.env-scene.is-opening .env-letter {
+  transform: translateX(-50%) translateY(-160rpx) rotate(0deg);
+}
+
+.env-scene.is-opening .env-seal {
+  transform: scale(0.35);
+  opacity: 0;
+}
+
+/* ---------- 信纸 ---------- */
+.letter {
+  position: relative;
+  width: 620rpx;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24rpx 30rpx 20rpx;
+  border-radius: 32rpx;
+  background: #fdfaf4;
+  border: 1rpx solid rgba(86, 66, 42, 0.1);
+  box-shadow: 0 30rpx 80rpx rgba(15, 12, 8, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: letterIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.letter::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6rpx;
+  background: linear-gradient(90deg, #f25e0d 0%, #ffb36b 42%, #f25e0d 100%);
+  opacity: 0.8;
+}
+
+.letter-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8rpx 54rpx 18rpx 2rpx;
+  border-bottom: 1rpx solid rgba(86, 66, 42, 0.12);
+}
+
+.letter-head-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-brand {
+  font-size: 19rpx;
+  letter-spacing: 4rpx;
+  color: #b26035;
+}
+
+.letter-sub {
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #211b15;
+}
+
+.letter-body {
+  flex-shrink: 0;
+  padding: 18rpx 2rpx 6rpx;
+}
+
+.letter-paper {
+  width: 100%;
+}
+
+.letter-page-no {
+  flex-shrink: 0;
+  font-size: 21rpx;
+  color: #9b8a77;
+  padding-top: 4rpx;
+}
+
+.letter-block {
+  margin: 0 0 15rpx;
+  font-size: 25rpx;
+  line-height: 1.76;
+  color: #2b241d;
+  overflow-wrap: break-word;
+}
+
+.letter-block.is-bullet {
+  display: flex;
+  align-items: flex-start;
+}
+
+.letter-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bullet-dot {
+  width: 8rpx;
+  height: 8rpx;
+  margin: 16rpx 12rpx 0 2rpx;
+  border-radius: 50%;
+  background: #f25e0d;
+  flex-shrink: 0;
+}
+
+.letter-seg {
+  color: #2b241d;
+}
+
+.letter-seg.is-strong {
+  font-weight: 700;
+  color: #17130f;
+}
+
+.letter-foot {
+  flex-shrink: 0;
+  min-height: 92rpx;
+  border-top: 1rpx solid rgba(86, 66, 42, 0.12);
+  padding-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.swipe-hint {
+  font-size: 20rpx;
+  color: #a2917d;
+  letter-spacing: 1rpx;
+}
+
+.page-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.page-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #ded3c4;
+  transition: width 220ms ease, background 220ms ease;
+}
+
+.page-dot.is-on {
+  width: 30rpx;
+  border-radius: 8rpx;
+  background: #f25e0d;
+}
+
+.letter-actions {
+  width: 100%;
+  display: flex;
+  gap: 16rpx;
+}
+
+.letter-btn {
+  flex: 1;
+  height: 76rpx;
+  border-radius: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25rpx;
+  font-weight: 500;
+}
+
+.letter-btn.is-secondary {
+  background: #f2ece3;
+  color: #6f6254;
+}
+
+.letter-btn.is-primary {
+  background: #f25e0d;
+  color: #ffffff;
+  box-shadow: 0 10rpx 22rpx rgba(242, 94, 13, 0.2);
+}
+
+@keyframes maskIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes envIn {
+  from {
+    opacity: 0;
+    transform: translateY(24rpx) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(26rpx) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-paper.from-right {
+  animation: paperFromRight 250ms ease both;
+}
+
+.letter-paper.from-left {
+  animation: paperFromLeft 250ms ease both;
+}
+
+@keyframes paperFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(44rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes paperFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-44rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,46 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back title="销售管理" border />
+  <view class="page-content">
+    <view class="page-head">
+      <text class="page-title">销售管理</text>
+      <text class="page-sub">销售微信首次登录后自动出现；默认拥有全部卡券</text>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </block>
+    <block wx:elif="{{error}}">
+      <empty-state theme="light" icon="refresh" title="加载失败" desc="{{error}}" actionText="重新加载" bind:action="onRetry" />
+    </block>
+    <block wx:elif="{{!items.length}}">
+      <empty-state theme="light" icon="users" title="暂无销售" desc="销售首次微信登录后会自动创建账号" />
+    </block>
+    <block wx:else>
+      <view class="sales-card" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openSales">
+        <view class="sales-head">
+          <text class="sales-name">{{item.nickname || '未设置昵称'}}</text>
+          <text class="sales-store">{{item.storeName || '未填写门店'}}</text>
+        </view>
+        <view class="sales-meta">
+          <text class="invite">邀请码 {{item.inviteCode}}</text>
+          <text class="count">卡券 {{item.couponCount}} 张</text>
+        </view>
+        <image class="chev" src="/assets/icons/chevron-right-dark.png" />
+      </view>
+    </block>
+  </view>
+
+  <ui-sheet show="{{showSheet}}" title="{{current.nickname || '销售'}}" subtitle="调整该销售可用的卡券" bind:close="onClose">
+    <view class="sheet-body" wx:if="{{current}}">
+      <view class="sheet-meta">
+        <text>邀请码：{{current.inviteCode}}</text>
+        <text>门店：{{current.storeName || '未填写'}}</text>
+      </view>
+      <view class="coupon-choice {{item.assigned ? 'is-on' : ''}}" wx:for="{{coupons}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleCoupon">
+        <text class="choice-name">{{item.name}}</text>
+        <text class="choice-state">{{item.assigned ? '已发放' : '未发放'}}</text>
+      </view>
+      <view class="save-btn" bindtap="onSave">{{saving ? '保存中…' : '保存发放设置'}}</view>
+    </view>
+  </ui-sheet>
+</view>

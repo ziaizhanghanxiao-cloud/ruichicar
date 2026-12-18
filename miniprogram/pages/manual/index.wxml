@@ -1,0 +1,25 @@
+<view class="manual-page">
+  <view class="ambient"></view>
+  <nav-bar back title="使用手册" theme="light" />
+  <view class="manual-hero">
+    <text class="manual-eyebrow">SALES GUIDE</text>
+    <text class="manual-title">销售使用手册</text>
+    <text class="manual-desc">第一次使用？按下面几节操作即可。遇到问题先看最后一节。</text>
+  </view>
+  <view class="manual-content">
+    <view class="manual-section" wx:for="{{sections}}" wx:key="title">
+      <text class="section-title">{{item.title}}</text>
+      <text class="paragraph" wx:for="{{item.paragraphs}}" wx:for-item="paragraph" wx:key="*this">{{paragraph}}</text>
+      <view class="steps" wx:if="{{item.steps}}">
+        <view class="step" wx:for="{{item.steps}}" wx:for-item="step" wx:key="*this">
+          <text class="step-index">{{index + 1}}</text>
+          <text class="step-text">{{step}}</text>
+        </view>
+      </view>
+      <view class="tip" wx:if="{{item.tip}}">
+        <image class="tip-icon" src="/assets/icons/info-orange.png" />
+        <text class="tip-text">{{item.tip}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+.manual-hero {
+  padding: 20rpx 28rpx 24rpx;
+}
+
+.manual-eyebrow {
+  display: block;
+  font-size: 19rpx;
+  letter-spacing: 5rpx;
+  color: #b3470a;
+  margin-bottom: 10rpx;
+}
+
+.manual-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.manual-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.manual-content {
+  padding: 0 28rpx 70rpx;
+}
+
+.manual-section {
+  padding: 26rpx;
+  margin-bottom: 18rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 22rpx rgba(18, 22, 28, 0.04);
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12rpx;
+}
+
+.paragraph {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.75;
+  color: #555b63;
+}
+
+.tip {
+  margin-top: 16rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 12rpx;
+  background: #f7f8fa;
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+}
+
+.tip-icon {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #8a5a2e;
+}

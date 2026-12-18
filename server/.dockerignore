@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
+test
+*.md
+.seed-media-cache.json
+*.log
+.seed-manifest-preview.json

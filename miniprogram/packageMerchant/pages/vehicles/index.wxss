@@ -1,0 +1,279 @@
+@import "../../../styles/merchant.wxss";
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 24rpx 32rpx 8rpx;
+}
+
+.page-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.page-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.page-head-btn {
+  flex-shrink: 0;
+  padding: 0 28rpx;
+}
+
+.m-btn-hover {
+  opacity: 0.86;
+}
+
+/* 品牌手风琴 */
+.brand-list {
+  padding: 20rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.brand-card {
+  background: #ffffff;
+  border: 1rpx solid #ecedf0;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(18, 22, 28, 0.04);
+  overflow: hidden;
+}
+
+.brand-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx;
+}
+
+.brand-head-hover {
+  background: #faf5ec;
+}
+
+.brand-open {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms ease;
+}
+
+.brand-open.is-open {
+  transform: rotate(180deg);
+}
+
+.brand-open-icon {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.42;
+}
+
+.brand-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  overflow: hidden;
+}
+
+.brand-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand-name-en {
+  flex-shrink: 0;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+}
+
+.brand-meta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.brand-ops {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  flex-shrink: 0;
+}
+
+.brand-ops .m-icon-btn {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.brand-ops .m-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.m-icon-btn.is-disabled {
+  opacity: 0.3;
+}
+
+.m-icon-btn.is-danger {
+  background: rgba(217, 83, 79, 0.06);
+  border-color: rgba(217, 83, 79, 0.22);
+}
+
+.m-icon-btn-hover {
+  transform: scale(0.94);
+}
+
+/* 展开区 */
+.brand-body {
+  padding: 18rpx 20rpx 20rpx;
+  border-top: 1rpx solid #f2f3f5;
+  background: #fdfaf4;
+}
+
+.model-empty {
+  padding: 20rpx 8rpx;
+}
+
+.model-empty-text {
+  font-size: 23rpx;
+  color: var(--ink-3);
+}
+
+.model-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+  background: #ffffff;
+  border: 1rpx solid #ebe1d2;
+  border-radius: 18rpx;
+}
+
+.model-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f5f6f8;
+}
+
+.model-thumb-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #f3ecdf, #ece1d0);
+}
+
+.model-thumb-icon {
+  width: 44rpx;
+  height: 44rpx;
+  opacity: 0.35;
+}
+
+.model-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.model-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--ink-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model-sort {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.model-ops {
+  width: 128rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx;
+  justify-content: flex-end;
+}
+
+.model-op {
+  width: 58rpx;
+  height: 58rpx;
+}
+
+.model-op .m-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.model-add {
+  height: 84rpx;
+  border-radius: 16rpx;
+  border: 1rpx dashed #dfe2e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  background: #ffffff;
+  transition: transform 160ms ease;
+}
+
+.model-add-hover {
+  transform: scale(0.985);
+}
+
+.model-add-icon {
+  width: 28rpx;
+  height: 28rpx;
+  opacity: 0.5;
+}
+
+.model-add-text {
+  font-size: 25rpx;
+  color: var(--ink-2);
+}

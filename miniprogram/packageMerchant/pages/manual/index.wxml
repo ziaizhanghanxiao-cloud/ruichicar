@@ -1,0 +1,18 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back title="使用手册" border />
+  <view class="manual-hero">
+    <text class="manual-eyebrow">MERCHANT GUIDE</text>
+    <text class="manual-title">商家工作台使用手册</text>
+    <text class="manual-desc">第一次使用？按下面几节操作即可。员工账号和密码登录与销售端微信登录是分开的。</text>
+  </view>
+  <view class="manual-content">
+    <view class="manual-section" wx:for="{{sections}}" wx:key="title">
+      <text class="section-title">{{item.title}}</text>
+      <text class="paragraph" wx:for="{{item.paragraphs}}" wx:for-item="paragraph" wx:key="*this">{{paragraph}}</text>
+      <view class="tip" wx:if="{{item.tip}}">
+        <image class="tip-icon" src="/assets/icons/info-orange.png" />
+        <text class="tip-text">{{item.tip}}</text>
+      </view>
+    </view>
+  </view>
+</view>

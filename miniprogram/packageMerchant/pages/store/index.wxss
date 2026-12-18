@@ -1,0 +1,161 @@
+@import "../../../styles/merchant.wxss";
+
+.m-required.is-optional {
+  background: transparent;
+  border: 1rpx solid #c9bca9;
+  width: 10rpx;
+  height: 10rpx;
+}
+
+.field-foot {
+  margin-top: 8rpx;
+}
+
+.counter {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.time-row picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-picker {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 28rpx;
+}
+
+.time-sep {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  color: var(--ink-3);
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.slot-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-unit {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.status-text {
+  display: block;
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.status-text.is-open {
+  color: #2f9e6e;
+}
+
+.m-section.is-error {
+  border-color: #e3b7b1;
+}
+
+/* 地址卡片 */
+.addr-card {
+  margin: 16rpx 0 8rpx;
+  padding: 20rpx;
+  border-radius: 18rpx;
+  background: #f6f7f9;
+  border: 1rpx solid #ecedf0;
+}
+
+.addr-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.addr-pin {
+  width: 30rpx;
+  height: 30rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.addr-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.addr-name {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.addr-detail {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.addr-btn {
+  flex-shrink: 0;
+  height: 60rpx;
+  padding: 0 20rpx;
+  font-size: 23rpx;
+}
+
+.addr-foot {
+  margin-top: 14rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed #e6e8ec;
+}
+
+.addr-status {
+  font-size: 21rpx;
+  color: #b45309;
+}
+
+.addr-status.is-ok {
+  color: #2f9e6e;
+}
+
+.m-btn.is-loading {
+  opacity: 0.72;
+}
+
+.save-hover {
+  opacity: 0.9;
+}
+
+.btn-spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: btnSpin 700ms linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

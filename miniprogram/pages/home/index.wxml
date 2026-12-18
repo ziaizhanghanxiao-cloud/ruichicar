@@ -1,0 +1,252 @@
+<view class="home">
+  <!-- 固定半屏车辆影像：不随页面滚动，也不做位移/缩放动画 -->
+  <view class="hero">
+    <image wx:if="{{!loading && heroFront}}" class="hero-img" src="{{heroFront}}" mode="aspectFill" />
+    <view wx:elif="{{!loading}}" class="hero-empty">
+      <image class="hero-empty-icon" src="/assets/icons/car-dark.png" />
+      <text class="hero-empty-text">车型影像完善中</text>
+    </view>
+    <view wx:if="{{loading}}" class="hero-loading skeleton"></view>
+
+    <view class="hero-shade-top"></view>
+    <view class="hero-shade-bottom"></view>
+
+    <!-- 品牌与车型：文字直接叠在图片上 -->
+    <view class="hero-top" wx:if="{{!loading}}" style="padding-top: {{statusBarHeight + 12}}px;">
+      <view class="brand-switch">
+        <view
+          class="brand-item {{item.active ? 'is-active' : ''}}"
+          wx:for="{{brands}}"
+          wx:key="id"
+          data-index="{{index}}"
+          bindtap="onBrandTap"
+          hover-class="brand-hover"
+        >
+          <text class="brand-text">{{item.nameEn || item.name}}</text>
+          <view class="brand-line"></view>
+        </view>
+      </view>
+
+      <view class="model-switch" wx:if="{{models.length}}">
+        <view
+          class="model-item {{item.active ? 'is-active' : ''}}"
+          wx:for="{{models}}"
+          wx:key="id"
+          data-index="{{index}}"
+          bindtap="selectModel"
+          hover-class="model-hover"
+        >
+          <text class="model-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 车型名称、描述、确定按钮：同样叠在图片上 -->
+    <view class="hero-bottom" wx:if="{{!loading && model}}">
+      <text class="model-line">{{modelLine}}</text>
+      <text class="model-desc">{{model.description}}</text>
+      <view class="confirm {{confirmed ? 'is-confirmed' : ''}}" bindtap="onConfirmModel" hover-class="confirm-hover">
+        <image class="confirm-icon" src="{{confirmed ? '/assets/icons/check-orange.png' : '/assets/icons/check-dark.png'}}" />
+        <text class="confirm-text">{{confirmed ? '已确定 ' + model.name : '确定车型'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="hero-space"></view>
+
+  <view class="home-body">
+    <block wx:if="{{loadError}}">
+      <view class="state-wrap">
+        <empty-state icon="refresh" title="内容加载失败" desc="{{loadError}}" actionText="重新加载" bind:action="load" />
+      </view>
+    </block>
+
+    <block wx:elif="{{loading}}">
+      <view class="body-skeleton">
+        <view class="skeleton skeleton-guide"></view>
+        <view class="skeleton skeleton-services"></view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <!-- 到店指引 -->
+      <view class="guide glass fade-up" wx:if="{{store}}" bindtap="onGuide" hover-class="guide-hover">
+        <view class="guide-logo">
+          <media-image wx:if="{{store.icon && store.icon.url}}" src="{{store.icon.url}}" mode="aspectFill" radius="50%" lazy="{{false}}" />
+          <view wx:else class="guide-logo-fallback"><text>R</text></view>
+        </view>
+        <view class="guide-main">
+          <text class="guide-name">{{store.name}}</text>
+          <text class="guide-welcome">{{store.welcome}}</text>
+          <view class="guide-hours">
+            <view class="dot {{store.openStatus ? 'dot-ok' : 'dot-off'}}"></view>
+            <text class="guide-hours-text">{{store.hoursText}} {{store.statusText}}</text>
+          </view>
+        </view>
+        <view class="guide-action">
+          <image class="guide-action-icon" src="/assets/icons/pin-dark.png" />
+          <text class="guide-action-text">到店指引</text>
+        </view>
+      </view>
+
+      <!-- 尊享优惠 -->
+      <view class="benefit-section" wx:if="{{benefitsLoading || benefitsNeedLogin || benefitsError || benefits.length}}">
+        <view class="benefit-head">
+          <view class="benefit-title-box">
+            <text class="benefit-title">尊享优惠</text>
+            <view class="benefit-rule"></view>
+          </view>
+          <view class="benefit-all" wx:if="{{benefits.length}}" bindtap="onAllBenefitsTap">
+            全部 {{benefits.length}} 项 <text class="benefit-all-chev">›</text>
+          </view>
+        </view>
+
+        <block wx:if="{{benefitsLoading}}">
+          <view class="benefit-card benefit-skeleton skeleton"></view>
+        </block>
+
+        <block wx:elif="{{benefitsNeedLogin}}">
+          <view class="benefit-guest" bindtap="onBenefitLogin" hover-class="benefit-guest-hover">
+            <view class="benefit-guest-icon">R</view>
+            <view class="benefit-guest-main">
+              <text class="benefit-guest-title">登录销售账号，查看你的专属优惠</text>
+              <text class="benefit-guest-sub">登录后查看适用产品与优惠价格</text>
+            </view>
+            <text class="benefit-guest-go">去登录 ›</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{benefitsError}}">
+          <view class="benefit-error" bindtap="onBenefitRetry">
+            <text>优惠加载失败，点击重试</text>
+          </view>
+        </block>
+
+        <block wx:else>
+          <swiper
+            class="benefit-swiper"
+            current="{{benefitIndex}}"
+            circular="{{benefits.length > 1}}"
+            duration="320"
+            bindchange="onBenefitChange"
+          >
+            <swiper-item wx:for="{{benefits}}" wx:key="id">
+              <view class="benefit-card" data-index="{{index}}" bindtap="onBenefitCardTap">
+                <image class="benefit-rich-line" src="/assets/benefit/rich-line.png" mode="aspectFit" />
+                <view class="benefit-card-content">
+                <view class="benefit-top">
+                  <text class="benefit-kicker">专属权益</text>
+                  <text class="benefit-extra">小米新车尊享优惠</text>
+                </view>
+                <text class="benefit-name">{{item.name}}</text>
+                <view class="benefit-amount">
+                  <text class="benefit-currency" wx:if="{{item.discountPrefix}}">{{item.discountPrefix}}</text>
+                  <text class="benefit-main">{{item.discountMain}}</text>
+                  <text class="benefit-suffix" wx:if="{{item.discountSuffix}}">{{item.discountSuffix}}</text>
+                </view>
+                <view class="benefit-scope">
+                  <text class="benefit-tag">{{item.scopeLabel}}</text>
+                  <text class="benefit-copy">{{item.productText}}</text>
+                </view>
+                <view class="benefit-products">
+                  <view class="benefit-thumbs">
+                    <view
+                      class="benefit-thumb"
+                      wx:for="{{item.previewProducts}}"
+                      wx:for-item="product"
+                      wx:key="id"
+                      data-product-id="{{product.id}}"
+                      catchtap="onBenefitProductTap"
+                    >
+                      <media-image
+                        wx:if="{{product.cover}}"
+                        src="{{product.cover.url}}"
+                        mode="aspectFit"
+                        background="{{true}}"
+                        radius="12rpx"
+                        lazy="{{false}}"
+                      />
+                      <text wx:else class="benefit-thumb-fallback">品</text>
+                    </view>
+                    <view class="benefit-thumb benefit-thumb-more" wx:if="{{item.moreCount}}">+{{item.moreCount}}</view>
+                  </view>
+                  <view class="benefit-count" data-index="{{index}}" catchtap="onBenefitProductsTap">
+                    <text class="benefit-count-main">适用于 {{item.productCount}} 个产品</text>
+                    <text class="benefit-count-sub">查看适用产品</text>
+                  </view>
+                  <text class="benefit-chev">›</text>
+                </view>
+                </view>
+              </view>
+            </swiper-item>
+          </swiper>
+          <view class="benefit-dots" wx:if="{{benefits.length > 1}}">
+            <view class="benefit-dot {{index === benefitIndex ? 'is-on' : ''}}" wx:for="{{benefits}}" wx:key="id"></view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 合作品牌馆 -->
+      <view class="section-head fade-up delay-2">
+        <view class="section-title-row">
+          <text class="section-title">合作品牌馆</text>
+          <view class="section-rule"></view>
+        </view>
+        <text class="section-sub">点击品牌查看服务</text>
+      </view>
+
+      <block wx:if="{{brandHallLoading}}">
+        <view class="brand-hall-grid">
+          <view class="brand-hall-card skeleton" wx:for="{{[1,2,3,4]}}" wx:key="*this"></view>
+        </view>
+      </block>
+
+      <block wx:elif="{{brandHallError}}">
+        <view class="brand-hall-retry" bindtap="onBrandHallRetry">{{brandHallError}}，点击重试</view>
+      </block>
+
+      <block wx:elif="{{brandHall.length}}">
+        <view class="brand-hall-grid">
+          <view
+            class="brand-hall-card fade-up"
+            wx:for="{{brandHall}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            style="animation-delay: {{120 + index * 60}}ms;"
+            bindtap="onBrandHallTap"
+            hover-class="brand-hall-hover"
+          >
+            <view class="brand-hall-logo">
+              <media-image
+                wx:if="{{item.logo && item.logo.url}}"
+                src="{{item.logo.url}}"
+                mode="aspectFill"
+                lazy="{{false}}"
+              />
+              <text wx:else class="brand-hall-fallback">{{item.initial}}</text>
+            </view>
+            <view class="brand-hall-info">
+              <text class="brand-hall-name">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="brand-hall-empty">合作品牌正在完善中</view>
+      </block>
+
+    </block>
+  </view>
+
+  <view class="tabbar-space"></view>
+
+  <letter-notice
+    id="letterNotice"
+    show="{{noticeShow}}"
+    pages="{{noticePages}}"
+    dismissing="{{noticeDismissing}}"
+    bind:close="onNoticeClose"
+    bind:dismiss="onNoticeDismiss"
+  />
+</view>

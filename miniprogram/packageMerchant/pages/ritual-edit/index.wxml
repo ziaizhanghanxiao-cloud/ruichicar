@@ -1,0 +1,122 @@
+<view class="m-page theme-merchant editor-page">
+  <nav-bar theme="light" back title="编辑套餐详情" border />
+
+  <block wx:if="{{loading}}">
+    <view class="page-content">
+      <view class="skeleton sk-head"></view>
+      <view class="skeleton sk-block"></view>
+      <view class="skeleton sk-block"></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{error}}">
+    <view class="page-content">
+      <empty-state theme="light" icon="refresh" title="详情加载失败" desc="{{error}}" actionText="重新加载" bind:action="onRetry" />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="page-content">
+      <view class="package-head" wx:if="{{package}}">
+        <text class="package-kicker">{{package.key}} · {{package.rankLabel}}</text>
+        <text class="package-name">{{package.name}}</text>
+        <text class="package-meta">套餐卡片数据只读 · ¥{{package.price / 100}} 起</text>
+      </view>
+
+      <view class="field-label">详情标题</view>
+      <input
+        class="title-input"
+        value="{{title}}"
+        maxlength="120"
+        placeholder="填写套餐详情标题"
+        bindinput="onTitleInput"
+      />
+
+      <view class="content-head">
+        <text class="field-label">正文内容</text>
+        <text class="content-tip">支持标题、正文、列表、图片和分割线</text>
+      </view>
+
+      <view class="block-card" wx:for="{{blocks}}" wx:key="id">
+        <view class="block-top">
+          <text class="block-type">{{item.label}}</text>
+          <view class="block-ops">
+            <text class="op" data-index="{{index}}" data-direction="-1" bindtap="moveBlock">上移</text>
+            <text class="op" data-index="{{index}}" data-direction="1" bindtap="moveBlock">下移</text>
+            <text class="op op-danger" data-index="{{index}}" bindtap="removeBlock">删除</text>
+          </view>
+        </view>
+
+        <input
+          wx:if="{{item.type === 'heading'}}"
+          class="block-input"
+          value="{{item.text}}"
+          maxlength="80"
+          data-index="{{index}}"
+          data-field="text"
+          bindinput="onBlockTextInput"
+          placeholder="填写小标题"
+        />
+        <textarea
+          wx:elif="{{item.type === 'paragraph'}}"
+          class="block-textarea"
+          value="{{item.text}}"
+          maxlength="5000"
+          auto-height
+          data-index="{{index}}"
+          data-field="text"
+          bindinput="onBlockTextInput"
+          placeholder="填写正文段落"
+        />
+        <textarea
+          wx:elif="{{item.type === 'list'}}"
+          class="block-textarea"
+          value="{{item.itemsText}}"
+          maxlength="3000"
+          auto-height
+          data-index="{{index}}"
+          data-field="itemsText"
+          bindinput="onBlockTextInput"
+          placeholder="每行一条，例如：车衣：AX K 系列"
+        />
+        <view wx:elif="{{item.type === 'image'}}" class="image-block">
+          <image-picker
+            value="{{item.images}}"
+            max="{{1}}"
+            as="staff"
+            theme="light"
+            hint="图片会插入正文，可在正文中任意排序"
+            data-index="{{index}}"
+            bind:change="onBlockImageChange"
+          />
+          <input
+            class="caption-input"
+            value="{{item.caption}}"
+            maxlength="80"
+            data-index="{{index}}"
+            data-field="caption"
+            bindinput="onBlockTextInput"
+            placeholder="图片说明（可选）"
+          />
+        </view>
+        <view wx:elif="{{item.type === 'divider'}}" class="divider-preview">分割线</view>
+      </view>
+
+      <view class="add-block">
+        <text class="add-label">添加内容</text>
+        <view class="add-chips">
+          <text class="add-chip" data-type="heading" bindtap="addBlock">+ 标题</text>
+          <text class="add-chip" data-type="paragraph" bindtap="addBlock">+ 段落</text>
+          <text class="add-chip" data-type="list" bindtap="addBlock">+ 列表</text>
+          <text class="add-chip" data-type="image" bindtap="addBlock">+ 图片</text>
+          <text class="add-chip" data-type="divider" bindtap="addBlock">+ 分割线</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="save-bar">
+      <button class="save-btn" data-status="draft" bindtap="save" loading="{{saving && saveStatus === 'draft'}}" disabled="{{saving}}">保存草稿</button>
+      <button class="publish-btn" data-status="published" bindtap="save" loading="{{saving && saveStatus === 'published'}}" disabled="{{saving}}">发布</button>
+    </view>
+  </block>
+</view>

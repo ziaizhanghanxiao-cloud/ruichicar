@@ -1,0 +1,125 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back title="卡券管理" border />
+  <view class="page-content">
+    <view class="page-head">
+      <view>
+        <text class="page-title">卡券管理</text>
+        <text class="page-sub">新建后默认发给全部销售，可在销售管理中调整</text>
+      </view>
+      <view class="add-btn" bindtap="openCreate">
+        <image class="add-icon" src="/assets/icons/plus.png" />
+        <text>新建卡券</text>
+      </view>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+    </block>
+    <block wx:elif="{{error}}">
+      <empty-state theme="light" icon="refresh" title="卡券加载失败" desc="{{error}}" actionText="重新加载" bind:action="onRetry" />
+    </block>
+    <block wx:elif="{{!items.length}}">
+      <empty-state theme="light" icon="ticket" title="暂无卡券" desc="新建卡券后会默认发给全部销售" actionText="新建卡券" bind:action="openCreate" />
+    </block>
+    <block wx:else>
+      <view class="coupon-card {{item.status === 'disabled' ? 'is-off' : ''}}" wx:for="{{items}}" wx:key="id">
+        <view class="coupon-top">
+          <view class="coupon-badge">{{item.discountLabel}}</view>
+          <view class="coupon-main">
+            <text class="coupon-name">{{item.name}}</text>
+            <text class="coupon-text">{{item.productText}}</text>
+          </view>
+          <view class="status {{item.status === 'active' ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="toggleStatus">
+            {{item.status === 'active' ? '已启用' : '已停用'}}
+          </view>
+        </view>
+        <view class="coupon-meta">
+          <text>{{item.scopeType === 'product' ? '适用产品 ' + item.products.length + ' 个' : '通用卡券'}}</text>
+          <text>已发 {{item.assignedCount}} 人</text>
+        </view>
+        <view class="coupon-products" wx:if="{{item.products.length}}">
+          <text class="product-tag" wx:for="{{item.products}}" wx:key="id">{{item.name}}</text>
+        </view>
+        <view class="coupon-ops">
+          <text class="op-btn" data-id="{{item.id}}" bindtap="openEdit">编辑</text>
+          <text class="op-btn op-merge" data-id="{{item.id}}" bindtap="openMerge">合并其他卡券</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <ui-sheet show="{{showSheet}}" title="{{editingId ? '编辑卡券' : '新建卡券'}}" footer="{{true}}" bind:close="onClose">
+    <view class="form">
+      <view class="form-field">
+        <text class="form-label">卡券名称</text>
+        <input class="form-input" maxlength="64" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="如：威固指定产品尊享9折优惠" />
+      </view>
+      <view class="form-field">
+        <text class="form-label">产品详情优惠文案</text>
+        <input class="form-input" maxlength="64" value="{{form.productText}}" data-field="productText" bindinput="onInput" placeholder="如：尊享9折优惠" />
+      </view>
+      <view class="form-field">
+        <text class="form-label">优惠类型</text>
+        <picker mode="selector" range="{{discountTypes}}" range-key="label" value="{{discountIndex}}" bindchange="onDiscountChange">
+          <view class="form-picker">{{discountTypes[discountIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="form-field" wx:if="{{form.discountType === 'percent'}}">
+        <text class="form-label">折扣（如 9 表示9折）</text>
+        <input class="form-input" type="digit" value="{{form.discountValueInput}}" data-field="discountValueInput" bindinput="onInput" placeholder="如 9" />
+      </view>
+      <view class="form-field" wx:if="{{form.discountType === 'amount'}}">
+        <text class="form-label">立减金额（元）</text>
+        <input class="form-input" type="digit" value="{{form.discountValueInput}}" data-field="discountValueInput" bindinput="onInput" placeholder="如 100" />
+      </view>
+      <view class="form-field">
+        <text class="form-label">适用范围</text>
+        <view class="scope-row">
+          <view class="scope-item {{form.scopeType === 'product' ? 'is-active' : ''}}" data-type="product" bindtap="onScopeChange">指定产品</view>
+          <view class="scope-item {{form.scopeType === 'general' ? 'is-active' : ''}}" data-type="general" bindtap="onScopeChange">通用优惠</view>
+        </view>
+      </view>
+      <view class="form-field" wx:if="{{form.scopeType === 'product'}}">
+        <text class="form-label">适用产品（已选 {{selectedCount}}）</text>
+        <view class="product-search">
+          <image class="product-search-icon" src="/assets/icons/search-dark.png" />
+          <input
+            class="product-search-input"
+            value="{{productKeyword}}"
+            placeholder="搜索产品名称或品牌"
+            bindinput="onProductKeywordInput"
+          />
+        </view>
+        <scroll-view class="product-picker" scroll-y>
+          <view class="product-row-pick {{item.selected ? 'is-active' : ''}}" wx:for="{{productChoices}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleProduct">
+            <text class="pick-name">{{item.name}}</text>
+            <text class="pick-brand">{{item.brandName}}</text>
+          </view>
+          <view class="product-empty" wx:if="{{!productChoices.length}}">没有匹配的产品</view>
+        </scroll-view>
+      </view>
+      <view class="form-field">
+        <text class="form-label">使用说明（选填）</text>
+        <input class="form-input" maxlength="255" value="{{form.description}}" data-field="description" bindinput="onInput" placeholder="如：仅限指定产品使用" />
+      </view>
+      <view class="form-error" wx:if="{{formError}}">{{formError}}</view>
+    </view>
+    <view slot="footer" class="sheet-save-wrap">
+      <view class="save-btn" bindtap="onSave">{{saving ? '保存中…' : '保存卡券'}}</view>
+    </view>
+  </ui-sheet>
+
+  <ui-sheet show="{{showMergeSheet}}" title="合并卡券" subtitle="合并适用产品后，被合并卡券将停用" footer="{{true}}" bind:close="closeMerge">
+    <view class="form" wx:if="{{mergeTarget}}">
+      <view class="merge-target">合并到：{{mergeTarget.name}}</view>
+      <view class="merge-choice {{item.checked ? 'is-on' : ''}}" wx:for="{{mergeChoices}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleMerge">
+        <text class="pick-name">{{item.name}}</text>
+        <text class="choice-state">{{item.checked ? '已选择' : '选择'}}</text>
+      </view>
+      <view class="empty-merge" wx:if="{{!mergeChoices.length}}">没有其他可合并的卡券</view>
+    </view>
+    <view slot="footer" class="sheet-save-wrap">
+      <view class="save-btn" bindtap="onMergeSave">{{merging ? '合并中…' : '确认合并'}}</view>
+    </view>
+  </ui-sheet>
+</view>

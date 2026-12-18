@@ -1,0 +1,23 @@
+<view class="sheet {{show ? 'is-show' : ''}} {{theme === 'light' ? 'sheet-light' : 'sheet-dark'}}" catchtouchmove="noop">
+  <view class="sheet-mask" bindtap="onMask"></view>
+  <view class="sheet-panel {{footer ? 'has-footer' : ''}}" style="height: {{footer ? maxHeight : 'auto'}}; max-height: {{maxHeight}};" catchtap="noop">
+    <view class="sheet-grip"></view>
+    <view class="sheet-head" wx:if="{{title || subtitle}}">
+      <view class="sheet-titles">
+        <text class="sheet-title">{{title}}</text>
+        <text class="sheet-sub" wx:if="{{subtitle}}">{{subtitle}}</text>
+      </view>
+      <view class="sheet-close" wx:if="{{closeable}}" bindtap="onClose">
+        <image class="sheet-close-icon" src="/assets/icons/close.png" wx:if="{{theme === 'dark'}}" />
+        <image class="sheet-close-icon" src="/assets/icons/close-dark.png" wx:else />
+      </view>
+    </view>
+    <scroll-view class="sheet-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <slot></slot>
+      <view class="sheet-safe"></view>
+    </scroll-view>
+    <view class="sheet-footer" wx:if="{{footer}}">
+      <slot name="footer"></slot>
+    </view>
+  </view>
+</view>

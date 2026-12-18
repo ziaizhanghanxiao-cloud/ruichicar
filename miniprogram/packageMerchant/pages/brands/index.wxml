@@ -1,0 +1,115 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="品牌库" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view class="page-head">
+    <view class="page-head-main">
+      <text class="page-sub">服务与产品使用的品牌名与图标</text>
+    </view>
+    <view class="m-btn m-btn-primary m-btn-sm page-head-btn" bindtap="onAdd" hover-class="m-btn-hover">
+      <text>新增品牌</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载品牌库…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="品牌库加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="load"
+  />
+
+  <empty-state
+    wx:elif="{{!list.length}}"
+    theme="light"
+    icon="bag"
+    title="品牌库还是空的"
+    desc="先新增品牌与图标，服务类型与产品才能关联品牌"
+    actionText="新增品牌"
+    bind:action="onAdd"
+  />
+
+  <view class="m-list" wx:else>
+    <view class="brand-card fade-up" wx:for="{{list}}" wx:key="id">
+      <view class="brand-logo">
+        <media-image wx:if="{{item.logo && item.logo.url}}" src="{{item.logo.url}}" mode="aspectFit" />
+        <view wx:else class="brand-logo-empty">
+          <text class="brand-logo-text">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="brand-main">
+        <text class="brand-name">{{item.name}}</text>
+        <view class="brand-meta-row">
+          <text class="m-chip">{{item.productCount}} 款产品</text>
+          <text class="brand-sort">排序 {{item.sort}}</text>
+        </view>
+      </view>
+      <view class="brand-ops">
+        <view class="m-icon-btn" data-id="{{item.id}}" catchtap="onEdit" hover-class="m-icon-btn-hover">
+          <image class="m-icon" src="/assets/icons/edit-dark.png" />
+        </view>
+        <view
+          class="m-icon-btn is-danger"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          catchtap="onDelete"
+          hover-class="m-icon-btn-hover"
+        >
+          <image class="m-icon" src="/assets/icons/trash-danger.png" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-bottom-space"></view>
+
+  <ui-sheet
+    show="{{sheetShow}}"
+    title="{{sheetEditingId ? '编辑品牌' : '新增品牌'}}"
+    subtitle="图标与品牌名会展示在客户端品牌列表"
+    theme="light"
+    closeable="{{!sheetSaving}}"
+    bind:close="onSheetClose"
+  >
+    <view class="m-sheet-form">
+      <view class="m-field {{sheetErrors.logo ? 'm-field-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>品牌图标</text>
+        </view>
+        <image-picker value="{{sheetLogo}}" max="{{1}}" as="staff" bind:change="onLogoChange" />
+        <view class="m-error-text" wx:if="{{sheetErrors.logo}}">{{sheetErrors.logo}}</view>
+        <view class="m-hint">必填。建议使用透明底 Logo，展示在白色圆角瓦片内</view>
+      </view>
+
+      <view class="m-field {{sheetErrors.name ? 'm-field-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>品牌名称</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{sheetName}}"
+          bindinput="onNameInput"
+          placeholder="如 威固"
+          placeholder-class="m-input-placeholder"
+          maxlength="24"
+        />
+        <view class="m-error-text" wx:if="{{sheetErrors.name}}">{{sheetErrors.name}}</view>
+        <view class="m-hint">1~24 个字符，客户端品牌列表与筛选展示</view>
+      </view>
+
+      <view class="m-sheet-actions">
+        <view class="m-btn m-btn-ghost m-flex-1" bindtap="onSheetClose" hover-class="sheet-btn-hover">
+          <text>取消</text>
+        </view>
+        <view class="m-btn m-btn-primary m-flex-1 {{sheetSaving ? 'is-loading' : ''}}" bindtap="onSave" hover-class="sheet-btn-hover">
+          <text>{{sheetSaving ? '保存中…' : '保存'}}</text>
+        </view>
+      </view>
+    </view>
+  </ui-sheet>
+</view>

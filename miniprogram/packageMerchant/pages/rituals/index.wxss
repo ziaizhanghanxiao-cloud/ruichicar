@@ -1,0 +1,133 @@
+.page-content {
+  padding: 24rpx 28rpx 80rpx;
+}
+
+.hint {
+  padding: 22rpx 24rpx;
+  border: 1rpx solid #eadfca;
+  border-radius: 18rpx;
+  background: #fff7ea;
+  color: #8b6538;
+  font-size: 21rpx;
+  line-height: 1.65;
+}
+
+.page-head {
+  margin: 30rpx 4rpx 20rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.page-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #8b95a3;
+}
+
+.detail-row {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 26rpx rgba(18, 22, 28, 0.05);
+}
+
+.row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.row-name-wrap {
+  min-width: 0;
+}
+
+.row-kicker {
+  display: block;
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: #9a6a32;
+}
+
+.row-name {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.state {
+  flex: 0 0 auto;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+  background: #f3f6fa;
+  color: #8b95a3;
+  font-size: 18rpx;
+}
+
+.state.is-on {
+  background: #fff2e8;
+  color: #c26018;
+}
+
+.row-mid {
+  margin-top: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-price {
+  display: flex;
+  align-items: baseline;
+  color: #e95708;
+}
+
+.row-currency {
+  font-size: 22rpx;
+  font-weight: 600;
+  margin-right: 2rpx;
+}
+
+.row-price-main {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.row-price-note {
+  margin-left: 6rpx;
+  font-size: 18rpx;
+  color: #9aa3af;
+}
+
+.edit-btn {
+  padding: 12rpx 20rpx;
+  border: 1rpx solid #efd9c1;
+  border-radius: 10rpx;
+  background: #fff7ef;
+  color: #9a5a21;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.list-foot {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 19rpx;
+  line-height: 1.5;
+  color: #a0a9b3;
+}
+
+.skeleton-row {
+  height: 190rpx;
+  margin-bottom: 18rpx;
+  border-radius: 22rpx;
+}

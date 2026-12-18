@@ -1,0 +1,13 @@
+<view wx:if="{{item}}" class="product-row" bindtap="onTap" hover-class="product-row-hover">
+  <view class="row-logo">
+    <media-image wx:if="{{item.brandLogo && item.brandLogo.url}}" src="{{item.brandLogo.url}}" mode="aspectFit" radius="16rpx" lazy="{{false}}" />
+    <text wx:else class="logo-fallback">{{initial}}</text>
+  </view>
+  <view class="row-main">
+    <text class="row-name">{{item.name}}</text>
+    <text class="row-recommend">{{item.recommend || item.description || '门店严选产品'}}</text>
+  </view>
+  <view class="row-price">
+    <price-text value="{{item.price}}" note="{{item.priceNote}}" size="sm" />
+  </view>
+</view>

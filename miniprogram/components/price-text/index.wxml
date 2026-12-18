@@ -1,0 +1,5 @@
+<view class="price price-{{size}} {{theme === 'light' ? 'price-light' : ''}}">
+  <text class="price-symbol">¥</text>
+  <text class="price-num">{{text}}</text>
+  <text class="price-note" wx:if="{{note}}">{{note}}</text>
+</view>

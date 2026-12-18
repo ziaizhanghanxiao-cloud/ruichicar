@@ -1,0 +1,156 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="车型管理" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view class="page-head">
+    <view class="page-head-main">
+      <text class="page-sub">品牌与车型会展示在客户端首页</text>
+    </view>
+    <view class="m-btn m-btn-primary m-btn-sm page-head-btn" bindtap="onAddBrand" hover-class="m-btn-hover">
+      <text>新增品牌</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载车型…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="车型加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="load"
+  />
+
+  <empty-state
+    wx:elif="{{!brands.length}}"
+    theme="light"
+    icon="car"
+    title="还没有车型品牌"
+    desc="先新增一个品牌，再为它添加车型图片与描述"
+    actionText="新增品牌"
+    bind:action="onAddBrand"
+  />
+
+  <view class="brand-list" wx:else>
+    <view class="brand-card fade-up" wx:for="{{brands}}" wx:key="id">
+      <view class="brand-head" data-id="{{item.id}}" bindtap="onToggleBrand" hover-class="brand-head-hover">
+        <view class="brand-open {{item.id === expandedId ? 'is-open' : ''}}">
+          <image class="brand-open-icon" src="/assets/icons/arrow-down-dark.png" />
+        </view>
+        <view class="brand-main">
+          <view class="brand-name-row">
+            <text class="brand-name">{{item.name}}</text>
+            <text class="brand-name-en" wx:if="{{item.nameEn}}">{{item.nameEn}}</text>
+          </view>
+          <text class="brand-meta">排序 {{item.sort}} · {{item.models.length}} 个车型</text>
+        </view>
+        <view class="brand-ops" catchtap="noop">
+          <view
+            class="m-icon-btn {{index === 0 ? 'is-disabled' : ''}}"
+            data-index="{{index}}"
+            catchtap="onMoveBrandUp"
+            hover-class="m-icon-btn-hover"
+          >
+            <image class="m-icon" src="/assets/icons/arrow-up-dark.png" />
+          </view>
+          <view
+            class="m-icon-btn {{index === brands.length - 1 ? 'is-disabled' : ''}}"
+            data-index="{{index}}"
+            catchtap="onMoveBrandDown"
+            hover-class="m-icon-btn-hover"
+          >
+            <image class="m-icon" src="/assets/icons/arrow-down-dark.png" />
+          </view>
+          <view class="m-icon-btn" data-id="{{item.id}}" catchtap="onEditBrand" hover-class="m-icon-btn-hover">
+            <image class="m-icon" src="/assets/icons/edit-dark.png" />
+          </view>
+          <view
+            class="m-icon-btn is-danger"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+            catchtap="onDeleteBrand"
+            hover-class="m-icon-btn-hover"
+          >
+            <image class="m-icon" src="/assets/icons/trash-danger.png" />
+          </view>
+        </view>
+      </view>
+
+      <view class="brand-body" wx:if="{{item.id === expandedId}}">
+        <view class="model-empty" wx:if="{{!item.models.length}}">
+          <text class="model-empty-text">该品牌还没有车型</text>
+        </view>
+
+        <view
+          class="model-card"
+          wx:for="{{item.models}}"
+          wx:for-item="model"
+          wx:for-index="mIndex"
+          wx:key="id"
+        >
+          <view class="model-thumb">
+            <media-image
+              wx:if="{{model.image && model.image.url}}"
+              src="{{model.image.url}}"
+              mode="aspectFill"
+            />
+            <view wx:else class="model-thumb-empty">
+              <image class="model-thumb-icon" src="/assets/icons/image-dark.png" />
+            </view>
+          </view>
+          <view class="model-main">
+            <text class="model-name">{{model.name}}</text>
+            <text class="model-desc" wx:if="{{model.description}}">{{model.description}}</text>
+            <text class="model-sort">排序 {{model.sort}}</text>
+          </view>
+          <view class="model-ops">
+            <view
+              class="m-icon-btn model-op {{mIndex === 0 ? 'is-disabled' : ''}}"
+              data-brand="{{item.id}}"
+              data-index="{{mIndex}}"
+              catchtap="onMoveModelUp"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/arrow-up-dark.png" />
+            </view>
+            <view
+              class="m-icon-btn model-op {{mIndex === item.models.length - 1 ? 'is-disabled' : ''}}"
+              data-brand="{{item.id}}"
+              data-index="{{mIndex}}"
+              catchtap="onMoveModelDown"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/arrow-down-dark.png" />
+            </view>
+            <view
+              class="m-icon-btn model-op"
+              data-id="{{model.id}}"
+              data-brand="{{item.id}}"
+              catchtap="onEditModel"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/edit-dark.png" />
+            </view>
+            <view
+              class="m-icon-btn model-op is-danger"
+              data-id="{{model.id}}"
+              data-name="{{model.name}}"
+              catchtap="onDeleteModel"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+
+        <view class="model-add" data-id="{{item.id}}" bindtap="onAddModel" hover-class="model-add-hover">
+          <image class="model-add-icon" src="/assets/icons/plus-dark.png" />
+          <text class="model-add-text">新增车型</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-bottom-space"></view>
+</view>

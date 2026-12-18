@@ -1,0 +1,24 @@
+<view class="picker {{theme === 'light' ? 'picker-light' : ''}}">
+  <view class="picker-grid">
+    <view class="picker-item" wx:for="{{items}}" wx:key="id">
+      <image class="picker-img" src="{{item.displayUrl || item.url}}" mode="aspectFit" data-index="{{index}}" bindtap="onPreview" />
+      <view class="picker-del" data-index="{{index}}" catchtap="onRemove">
+        <image class="picker-del-icon" src="/assets/icons/close.png" />
+      </view>
+      <view class="picker-replace" wx:if="{{max === 1 && index === 0}}" data-index="{{index}}" catchtap="onChoose">
+        <image class="picker-replace-icon" src="/assets/icons/camera.png" />
+        <text>更换</text>
+      </view>
+    </view>
+    <view class="picker-item picker-add" wx:if="{{items.length < max && !uploading}}" bindtap="onChoose" hover-class="picker-add-hover">
+      <image class="picker-add-icon" src="/assets/icons/{{theme === 'light' ? 'camera-dark' : 'camera'}}.png" />
+      <text class="picker-add-text">{{items.length ? '继续添加' : '上传图片'}}</text>
+    </view>
+    <view class="picker-item picker-uploading" wx:if="{{uploading}}">
+      <view class="picker-spinner"></view>
+      <text class="picker-uploading-text">{{progressText}}</text>
+    </view>
+  </view>
+  <view class="picker-hint" wx:if="{{hint}}">{{hint}}</view>
+  <view class="picker-error" wx:if="{{false}}"></view>
+</view>

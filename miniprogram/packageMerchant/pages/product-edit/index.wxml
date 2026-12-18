@@ -1,0 +1,565 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back="{{true}}" title="{{navTitle}}" />
+
+  <block wx:if="{{loading}}">
+    <view class="page-loading">
+      <view class="spinner"></view>
+      <text class="loading-text">正在读取产品资料…</text>
+    </view>
+  </block>
+
+  <block wx:elif="{{loadError}}">
+    <view class="m-empty">
+      <empty-state
+        theme="light"
+        icon="refresh"
+        title="产品资料加载失败"
+        desc="{{loadError}}"
+        actionText="重新加载"
+        bind:action="onRetry"
+      />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="page-head">
+      <view class="page-title">产品资料</view>
+      <view class="page-sub">{{mode === 'edit' ? '修改后记得点击底部「保存修改」' : '带橙色圆点的是必填项，保存后立即生效'}}</view>
+    </view>
+
+    <!-- 01 基础信息 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">01</text>
+        <view class="sec-titles">
+          <text class="sec-title">基础信息</text>
+          <text class="sec-desc">产品名称、归类与价格，会直接展示在客户端产品页</text>
+        </view>
+      </view>
+
+      <view class="m-field {{errors.name ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>产品名称</text>
+          <text class="label-count">{{counters.name}}/60</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.name}}"
+          maxlength="60"
+          data-field="name"
+          bindinput="onInput"
+          placeholder="如：威固汽车玻璃膜 VK70 前挡凌光侧后"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+      </view>
+
+      <view class="m-field {{errors.serviceTypeId ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>服务类型</text>
+        </view>
+        <picker
+          mode="selector"
+          range="{{serviceTypeNames}}"
+          value="{{serviceTypeIndex < 0 ? 0 : serviceTypeIndex}}"
+          bindchange="onServiceTypeChange"
+        >
+          <view class="m-picker {{serviceTypeIndex < 0 ? 'is-empty' : ''}}">
+            <text>{{serviceTypeIndex >= 0 ? serviceTypeLabel : '请选择服务类型'}}</text>
+            <image class="m-picker-chev" src="/assets/icons/chevron-down-dark.png" />
+          </view>
+        </picker>
+        <view class="m-error-text" wx:if="{{errors.serviceTypeId}}">{{errors.serviceTypeId}}</view>
+      </view>
+
+      <view class="m-field {{errors.brandId ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>品牌</text>
+        </view>
+        <picker
+          mode="selector"
+          range="{{brandNames}}"
+          value="{{brandIndex < 0 ? 0 : brandIndex}}"
+          bindchange="onBrandChange"
+        >
+          <view class="m-picker {{brandIndex < 0 ? 'is-empty' : ''}}">
+            <text>{{brandIndex >= 0 ? brandLabel : '请选择品牌'}}</text>
+            <image class="m-picker-chev" src="/assets/icons/chevron-down-dark.png" />
+          </view>
+        </picker>
+        <view class="m-hint">品牌库在「服务与品牌 → 品牌库」维护</view>
+        <view class="m-error-text" wx:if="{{errors.brandId}}">{{errors.brandId}}</view>
+      </view>
+
+      <view class="m-field">
+        <view class="m-label">
+          <text>适用车型</text>
+        </view>
+        <view class="m-picker" bindtap="onVehicleOpen">
+          <text>{{vehicleSummary}}</text>
+          <image class="m-picker-chev" src="/assets/icons/chevron-down-dark.png" />
+        </view>
+        <view class="m-hint">不选择任何车型表示全部车型适用；选择后仅在这些车型下展示该产品</view>
+      </view>
+
+      <view class="m-field {{errors.price ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>产品价格</text>
+        </view>
+        <view class="price-row">
+          <view class="price-sign">¥</view>
+          <input
+            class="m-input price-input"
+            type="digit"
+            value="{{form.priceYuan}}"
+            data-field="priceYuan"
+            bindinput="onInput"
+            placeholder="如 3875 或 3875.50"
+            placeholder-class="m-input-placeholder"
+          />
+          <text class="price-unit">元</text>
+        </view>
+        <view class="m-hint">输入单位是元，保存时自动换算为分；最高 100,000 元</view>
+        <view class="price-preview" wx:if="{{pricePreview}}">
+          <text class="price-preview-label">客户端价格预览</text>
+          <price-text value="{{pricePreview}}" note="{{form.priceNote}}" size="md" theme="light" />
+        </view>
+        <view class="m-error-text" wx:if="{{errors.price}}">{{errors.price}}</view>
+      </view>
+
+      <view class="m-field {{errors.priceNote ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <text>价格说明</text>
+          <text class="label-count">{{counters.priceNote}}/16</text>
+        </view>
+        <input
+          class="m-input m-input-sm"
+          value="{{form.priceNote}}"
+          maxlength="16"
+          data-field="priceNote"
+          bindinput="onInput"
+          placeholder="可留空，如：起 / 含安装"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.priceNote}}">{{errors.priceNote}}</view>
+      </view>
+
+      <view class="m-field {{errors.recommend ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>推荐语</text>
+          <text class="label-count">{{counters.recommend}}/120</text>
+        </view>
+        <textarea
+          class="m-textarea"
+          value="{{form.recommend}}"
+          maxlength="120"
+          auto-height
+          data-field="recommend"
+          bindinput="onInput"
+          placeholder="一句话打动客户，如：隔热和防晒效果突出，视野更通透"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.recommend}}">{{errors.recommend}}</view>
+      </view>
+
+      <view class="m-field {{errors.description ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <text>产品描述</text>
+          <text class="label-count">{{counters.description}}/2000</text>
+        </view>
+        <textarea
+          class="m-textarea"
+          value="{{form.description}}"
+          maxlength="2000"
+          data-field="description"
+          bindinput="onInput"
+          placeholder="完整介绍产品用料、工艺与适用车型"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.description}}">{{errors.description}}</view>
+      </view>
+
+      <view class="m-field {{errors.tips ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <text>温馨提示</text>
+          <text class="label-count">{{counters.tips}}/2000</text>
+        </view>
+        <textarea
+          class="m-textarea"
+          value="{{form.tips}}"
+          maxlength="2000"
+          data-field="tips"
+          bindinput="onInput"
+          placeholder="如：部分车型玻璃尺寸较大，请提前与门店确认"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.tips}}">{{errors.tips}}</view>
+      </view>
+
+      <view class="m-field status-row">
+        <view class="m-row-between">
+          <view class="m-label">
+            <text>上架销售</text>
+          </view>
+          <switch checked="{{form.status === 1}}" color="#f25e0d" bindchange="onStatusChange" />
+        </view>
+        <view class="m-hint">{{form.status === 1 ? '保存后在客户端产品页可见' : '保存后仅商家端可见，客户端不可见'}}</view>
+      </view>
+
+      <view class="m-field {{errors.sort ? 'm-field-error is-error' : ''}}">
+        <view class="m-label">
+          <text>排序</text>
+        </view>
+        <input
+          class="m-input m-input-sm"
+          type="number"
+          value="{{form.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+          placeholder="数字越小越靠前"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-hint">整数，默认 0；相同排序按创建先后排列</view>
+        <view class="m-error-text" wx:if="{{errors.sort}}">{{errors.sort}}</view>
+      </view>
+    </view>
+
+    <!-- 02 施工案例 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">02</text>
+        <view class="sec-titles">
+          <text class="sec-title">施工案例</text>
+          <text class="sec-desc">至少 1 条；第一张图会作为产品封面，图片说明不超过 60 字</text>
+        </view>
+      </view>
+
+      <view class="sub-card is-error" wx:if="{{!cases.length}}">
+        <text class="sub-error">还没有施工案例，请至少添加一条</text>
+      </view>
+
+      <view class="sub-card {{item.err ? 'is-error' : ''}}" wx:for="{{cases}}" wx:key="key">
+        <view class="sub-head">
+          <text class="sub-no">案例 {{index + 1}}</text>
+          <view class="sub-ops">
+            <view class="sub-op" wx:if="{{index > 0}}" catchtap="onCaseMoveUp" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-up-dark.png" />
+            </view>
+            <view class="sub-op" wx:if="{{index < cases.length - 1}}" catchtap="onCaseMoveDown" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-down-dark.png" />
+            </view>
+            <view class="sub-op is-danger" catchtap="onCaseRemove" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+        <image-picker
+          value="{{item.media}}"
+          max="1"
+          as="staff"
+          theme="light"
+          hint="{{index === 0 ? '第一张案例图会作为产品封面；上传原图，不压缩、不裁剪' : '上传原图，不压缩、不裁剪'}}"
+          data-index="{{index}}"
+          bind:change="onCaseMedia"
+        />
+        <view class="sub-field">
+          <input
+            class="m-input m-input-sm"
+            value="{{item.caption}}"
+            maxlength="60"
+            data-index="{{index}}"
+            bindinput="onCaseCaption"
+            placeholder="图片说明，如：专业施工，细节处处到位"
+            placeholder-class="m-input-placeholder"
+          />
+          <view class="sub-count">{{item.capLen}}/60</view>
+        </view>
+        <view class="sub-error" wx:if="{{item.err}}">{{item.err}}</view>
+      </view>
+
+      <view class="add-row {{errors.cases ? 'is-error' : ''}}" bindtap="onCaseAdd" hover-class="add-row-hover">
+        <image class="add-icon" src="/assets/icons/plus-dark.png" />
+        <text>新增施工案例（{{cases.length}}/20）</text>
+      </view>
+      <view class="sub-error" wx:if="{{errors.cases}}">{{errors.cases}}</view>
+    </view>
+
+    <!-- 03 专属优惠：统一由卡券管理维护 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">03</text>
+        <view class="sec-titles">
+          <text class="sec-title">专属优惠</text>
+          <text class="sec-desc">专属优惠已统一为卡券，由「卡券管理」配置适用产品与优惠内容</text>
+        </view>
+      </view>
+      <view class="coupon-manage-entry" bindtap="onGoCoupons">
+        <image class="add-icon" src="/assets/icons/ticket-dark.png" />
+        <text>去卡券管理</text>
+        <image class="entry-chev" src="/assets/icons/chevron-right-dark.png" />
+      </view>
+    </view>
+
+    <!-- 04 详细参数 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">04</text>
+        <view class="sec-titles">
+          <text class="sec-title">详细参数</text>
+          <text class="sec-desc">成对的「参数名 / 参数值」，最多 40 行，可留空</text>
+        </view>
+      </view>
+
+      <view class="sub-card {{item.err ? 'is-error' : ''}}" wx:for="{{specs}}" wx:key="key">
+        <view class="sub-head">
+          <text class="sub-no">参数 {{index + 1}}</text>
+          <view class="sub-ops">
+            <view class="sub-op" wx:if="{{index > 0}}" catchtap="onSpecMoveUp" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-up-dark.png" />
+            </view>
+            <view class="sub-op" wx:if="{{index < specs.length - 1}}" catchtap="onSpecMoveDown" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-down-dark.png" />
+            </view>
+            <view class="sub-op is-danger" catchtap="onSpecRemove" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+        <view class="spec-row">
+          <input
+            class="m-input m-input-sm spec-input"
+            value="{{item.label}}"
+            maxlength="64"
+            data-index="{{index}}"
+            data-name="label"
+            bindinput="onSpecInput"
+            placeholder="参数名，如 品牌"
+            placeholder-class="m-input-placeholder"
+          />
+          <input
+            class="m-input m-input-sm spec-input is-wide"
+            value="{{item.value}}"
+            maxlength="500"
+            data-index="{{index}}"
+            data-name="value"
+            bindinput="onSpecInput"
+            placeholder="参数值，如 威固（V-KOOL）"
+            placeholder-class="m-input-placeholder"
+          />
+        </view>
+        <view class="sub-error" wx:if="{{item.err}}">{{item.err}}</view>
+      </view>
+
+      <view class="add-row {{errors.specs ? 'is-error' : ''}}" bindtap="onSpecAdd" hover-class="add-row-hover">
+        <image class="add-icon" src="/assets/icons/plus-dark.png" />
+        <text>新增一行参数（{{specs.length}}/40）</text>
+      </view>
+      <view class="sub-error" wx:if="{{errors.specs}}">{{errors.specs}}</view>
+    </view>
+
+    <!-- 05 产品详情 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">05</text>
+        <view class="sec-titles">
+          <text class="sec-title">产品详情</text>
+          <text class="sec-desc">图文块会按顺序展示在客户端产品详情页，最多 60 块</text>
+        </view>
+      </view>
+
+      <view class="empty-tip" wx:if="{{!detailBlocks.length}}">还没有内容块，可添加文字段落或图片</view>
+
+      <view class="sub-card block-card {{item.err ? 'is-error' : ''}}" wx:for="{{detailBlocks}}" wx:key="key">
+        <view class="sub-head">
+          <text class="sub-no">{{item.type === 'text' ? '文本段落' : '图片模块'}} {{index + 1}}</text>
+          <view class="sub-ops">
+            <view class="sub-op" wx:if="{{index > 0}}" catchtap="onBlockMoveUp" data-kind="detail" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-up-dark.png" />
+            </view>
+            <view class="sub-op" wx:if="{{index < detailBlocks.length - 1}}" catchtap="onBlockMoveDown" data-kind="detail" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-down-dark.png" />
+            </view>
+            <view class="sub-op is-danger" catchtap="onBlockRemove" data-kind="detail" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+        <block wx:if="{{item.type === 'text'}}">
+          <textarea
+            class="m-textarea"
+            value="{{item.text}}"
+            maxlength="2000"
+            auto-height
+            data-kind="detail"
+            data-index="{{index}}"
+            bindinput="onBlockText"
+            placeholder="填写一段详情文字"
+            placeholder-class="m-input-placeholder"
+          />
+          <view class="sub-count">{{item.textLen}}/2000</view>
+        </block>
+        <block wx:else>
+          <image-picker
+            value="{{item.media}}"
+            max="1"
+            as="staff"
+            theme="light"
+            data-kind="detail"
+            data-index="{{index}}"
+            bind:change="onBlockMedia"
+          />
+          <view class="sub-field">
+            <input
+              class="m-input m-input-sm"
+              value="{{item.caption}}"
+              maxlength="60"
+              data-kind="detail"
+              data-index="{{index}}"
+              bindinput="onBlockCaption"
+              placeholder="图片说明（可留空）"
+              placeholder-class="m-input-placeholder"
+            />
+            <view class="sub-count">{{item.capLen}}/60</view>
+          </view>
+        </block>
+        <view class="sub-error" wx:if="{{item.err}}">{{item.err}}</view>
+      </view>
+
+      <view class="add-row-pair">
+        <view class="add-row" bindtap="onBlockAddText" data-kind="detail" hover-class="add-row-hover">
+          <image class="add-icon" src="/assets/icons/plus-dark.png" />
+          <text>新增文本块</text>
+        </view>
+        <view class="add-row" bindtap="onBlockAddImage" data-kind="detail" hover-class="add-row-hover">
+          <image class="add-icon" src="/assets/icons/image-dark.png" />
+          <text>新增图片块</text>
+        </view>
+      </view>
+      <view class="sub-error" wx:if="{{errors.detailBlocks}}">{{errors.detailBlocks}}</view>
+    </view>
+
+    <!-- 06 相关信息 -->
+    <view class="m-section">
+      <view class="sec-head">
+        <text class="sec-no">06</text>
+        <view class="sec-titles">
+          <text class="sec-title">相关信息</text>
+          <text class="sec-desc">补充说明、关联推荐等，展示在产品详情页底部</text>
+        </view>
+      </view>
+
+      <view class="empty-tip" wx:if="{{!relatedBlocks.length}}">还没有内容块，可添加文字段落或图片</view>
+
+      <view class="sub-card block-card {{item.err ? 'is-error' : ''}}" wx:for="{{relatedBlocks}}" wx:key="key">
+        <view class="sub-head">
+          <text class="sub-no">{{item.type === 'text' ? '文本段落' : '图片模块'}} {{index + 1}}</text>
+          <view class="sub-ops">
+            <view class="sub-op" wx:if="{{index > 0}}" catchtap="onBlockMoveUp" data-kind="related" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-up-dark.png" />
+            </view>
+            <view class="sub-op" wx:if="{{index < relatedBlocks.length - 1}}" catchtap="onBlockMoveDown" data-kind="related" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/chevron-down-dark.png" />
+            </view>
+            <view class="sub-op is-danger" catchtap="onBlockRemove" data-kind="related" data-index="{{index}}">
+              <image class="sub-op-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+        <block wx:if="{{item.type === 'text'}}">
+          <textarea
+            class="m-textarea"
+            value="{{item.text}}"
+            maxlength="2000"
+            auto-height
+            data-kind="related"
+            data-index="{{index}}"
+            bindinput="onBlockText"
+            placeholder="填写一段补充文字"
+            placeholder-class="m-input-placeholder"
+          />
+          <view class="sub-count">{{item.textLen}}/2000</view>
+        </block>
+        <block wx:else>
+          <image-picker
+            value="{{item.media}}"
+            max="1"
+            as="staff"
+            theme="light"
+            data-kind="related"
+            data-index="{{index}}"
+            bind:change="onBlockMedia"
+          />
+          <view class="sub-field">
+            <input
+              class="m-input m-input-sm"
+              value="{{item.caption}}"
+              maxlength="60"
+              data-kind="related"
+              data-index="{{index}}"
+              bindinput="onBlockCaption"
+              placeholder="图片说明（可留空）"
+              placeholder-class="m-input-placeholder"
+            />
+            <view class="sub-count">{{item.capLen}}/60</view>
+          </view>
+        </block>
+        <view class="sub-error" wx:if="{{item.err}}">{{item.err}}</view>
+      </view>
+
+      <view class="add-row-pair">
+        <view class="add-row" bindtap="onBlockAddText" data-kind="related" hover-class="add-row-hover">
+          <image class="add-icon" src="/assets/icons/plus-dark.png" />
+          <text>新增文本块</text>
+        </view>
+        <view class="add-row" bindtap="onBlockAddImage" data-kind="related" hover-class="add-row-hover">
+          <image class="add-icon" src="/assets/icons/image-dark.png" />
+          <text>新增图片块</text>
+        </view>
+      </view>
+      <view class="sub-error" wx:if="{{errors.relatedBlocks}}">{{errors.relatedBlocks}}</view>
+    </view>
+
+    <view class="m-bottom-space is-tall"></view>
+    <view class="m-bottom-bar">
+      <view class="save-bar">
+        <view class="save-hint is-error" wx:if="{{errorCount}}">还有 {{errorCount}} 处需要修改</view>
+        <view class="save-hint" wx:elif="{{mode === 'edit'}}">修改后请点击保存修改</view>
+        <view class="save-hint" wx:else>带橙色圆点的是必填项</view>
+        <view class="save-btn m-btn m-btn-primary {{saving ? 'is-saving' : ''}}" bindtap="onSave" hover-class="press">
+          <text>{{saving ? '保存中…' : saveText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <ui-sheet show="{{showVehicleSheet}}" title="适用车型" subtitle="不选表示全部车型适用" bind:close="onVehicleClose">
+    <view class="vehicle-sheet">
+      <view class="vehicle-all {{vehicleSummary === '全部车型' ? 'is-active' : ''}}" bindtap="onVehicleAll">
+        全部车型
+      </view>
+      <view class="vehicle-group" wx:for="{{vehicleGroups}}" wx:key="id" wx:for-item="group" wx:for-index="gi">
+        <text class="vehicle-group-name">{{group.name}}</text>
+        <view class="vehicle-model-list">
+          <view
+            class="vehicle-model {{model.checked ? 'is-active' : ''}}"
+            wx:for="{{group.models}}"
+            wx:key="id"
+            wx:for-item="model"
+            wx:for-index="mi"
+            data-group="{{gi}}"
+            data-model="{{mi}}"
+            bindtap="onVehicleToggle"
+          >
+            {{model.name}}
+          </view>
+        </view>
+      </view>
+      <view class="vehicle-done" bindtap="onVehicleClose">完成</view>
+    </view>
+  </ui-sheet>
+</view>

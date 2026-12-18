@@ -1,0 +1,21 @@
+{
+  "name": "rich-millet-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RICH Millet 微信小程序后端（Express 4 + MySQL 8）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "seed": "node scripts/seed.mjs",
+    "reset-password": "node scripts/reset-staff-password.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0"
+  }
+}

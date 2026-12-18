@@ -1,0 +1,85 @@
+<view class="coupons-page">
+  <view class="ambient"></view>
+  <nav-bar back title="我的卡券" />
+
+  <view class="content">
+    <view class="tip-card" wx:if="{{coupons.length}}">
+      <text class="tip-title">长期有效 · 不限次数</text>
+      <text class="tip-desc">客户使用我的邀请码到店，即可享受以下专属优惠</text>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton coupon-skeleton" wx:for="{{[1,2]}}" wx:key="*this"></view>
+    </block>
+
+    <block wx:elif="{{needLogin}}">
+      <empty-state icon="user" title="登录后查看我的卡券" desc="请先在「我的」页面完成微信登录" actionText="去登录" bind:action="onGoLogin" />
+    </block>
+
+    <block wx:elif="{{error}}">
+      <empty-state icon="refresh" title="卡券加载失败" desc="{{error}}" actionText="重新加载" bind:action="onRetry" />
+    </block>
+
+    <block wx:elif="{{!coupons.length}}">
+      <empty-state icon="ticket" title="暂无卡券" desc="商家发放卡券后会显示在这里" />
+    </block>
+
+    <block wx:else>
+      <view
+        class="coupon {{item.usable ? '' : 'is-off'}}"
+        wx:for="{{coupons}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpen"
+      >
+        <view class="coupon-left">
+          <text class="coupon-discount">{{item.discountLabel}}</text>
+          <text class="coupon-type">{{item.scopeType === 'product' ? '指定产品' : '通用优惠'}}</text>
+        </view>
+        <view class="coupon-main">
+          <text class="coupon-name">{{item.name}}</text>
+          <text class="coupon-desc" wx:if="{{item.productText && item.productText !== item.name}}">{{item.productText}}</text>
+          <text class="coupon-desc" wx:elif="{{item.description}}">{{item.description}}</text>
+          <text class="coupon-meta" wx:if="{{item.scopeType === 'general'}}">{{item.usable ? '长期有效' : '已停用'}} · 通用优惠</text>
+          <text class="coupon-meta" wx:else>{{item.usable ? '长期有效' : '已停用'}} · 适用 {{item.products.length}} 个产品</text>
+        </view>
+        <image class="coupon-chev" src="/assets/icons/chevron-right-dark.png" />
+      </view>
+    </block>
+  </view>
+
+  <ui-sheet show="{{showSheet}}" title="{{selected.name}}" subtitle="卡券详情" bind:close="onClose">
+    <view class="detail" wx:if="{{selected}}">
+      <view class="detail-row">
+        <text class="detail-label">优惠内容</text>
+        <text class="detail-value">{{selected.discountLabel}}</text>
+      </view>
+      <view class="detail-row" wx:if="{{selected.productText && selected.productText !== selected.name}}">
+        <text class="detail-label">产品优惠文案</text>
+        <text class="detail-value">{{selected.productText}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-label">有效期</text>
+        <text class="detail-value">长期有效</text>
+      </view>
+      <view class="detail-block">
+        <text class="detail-label">适用产品</text>
+        <view class="product-list" wx:if="{{selected.products.length}}">
+          <view class="product-item" wx:for="{{selected.products}}" wx:key="id">
+            <text class="product-name">{{item.name}}</text>
+            <text class="product-price">¥{{item.price / 100}}</text>
+          </view>
+        </view>
+        <text class="empty-text" wx:else>通用优惠，不限定产品</text>
+      </view>
+      <view class="detail-block" wx:if="{{selected.description}}">
+        <text class="detail-label">使用说明</text>
+        <text class="detail-text">{{selected.description}}</text>
+      </view>
+      <view class="detail-hint">客户到店出示邀请码，由门店工作人员核销后享受优惠</view>
+      <view class="copy-btn" bindtap="onCopyInvite">复制我的邀请码</view>
+    </view>
+  </ui-sheet>
+
+  <view class="bottom-space"></view>
+</view>

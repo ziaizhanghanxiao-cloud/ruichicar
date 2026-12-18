@@ -1,0 +1,83 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="服务与品牌" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view class="page-head">
+    <view class="page-head-main">
+      <text class="page-title">服务类型</text>
+      <text class="page-sub">客户端首页「专属服务」展示这里的内容</text>
+    </view>
+    <view class="m-btn m-btn-primary m-btn-sm page-head-btn" bindtap="onAdd" hover-class="m-btn-hover">
+      <text>新增服务</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载服务类型…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="服务类型加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="load"
+  />
+
+  <empty-state
+    wx:elif="{{!list.length}}"
+    theme="light"
+    icon="wrench"
+    title="还没有服务类型"
+    desc="新增服务类型，配置配图、8 字标语与品牌后即会展示在客户端"
+    actionText="新增服务"
+    bind:action="onAdd"
+  />
+
+  <view class="m-list" wx:else>
+    <view
+      class="service-card fade-up"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onEdit"
+      hover-class="service-card-hover"
+    >
+      <view class="service-thumb">
+        <media-image wx:if="{{item.image && item.image.url}}" src="{{item.image.url}}" mode="aspectFill" />
+        <view wx:else class="service-thumb-empty">
+          <image class="service-thumb-icon" src="/assets/icons/image-dark.png" />
+        </view>
+      </view>
+
+      <view class="service-main">
+        <view class="service-name-row">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-sort">排序 {{item.sort}}</text>
+        </view>
+        <text class="service-slogan">{{item.slogan}}</text>
+        <view class="service-tags">
+          <text class="m-chip">{{item.brandCount}} 个品牌</text>
+          <text class="m-chip">{{item.productCount}} 款产品</text>
+        </view>
+      </view>
+
+      <view class="service-ops" catchtap="noop">
+        <view class="m-icon-btn" data-id="{{item.id}}" catchtap="onEdit" hover-class="m-icon-btn-hover">
+          <image class="m-icon" src="/assets/icons/edit-dark.png" />
+        </view>
+        <view
+          class="m-icon-btn is-danger"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          data-products="{{item.productCount}}"
+          catchtap="onDelete"
+          hover-class="m-icon-btn-hover"
+        >
+          <image class="m-icon" src="/assets/icons/trash-danger.png" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-bottom-space"></view>
+</view>

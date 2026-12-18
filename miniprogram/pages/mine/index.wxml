@@ -1,0 +1,161 @@
+<view class="mine">
+  <nav-bar title="我的" large />
+
+  <view class="content">
+    <block wx:if="{{loading}}">
+      <view class="profile-card">
+        <view class="skeleton skeleton-avatar"></view>
+        <view class="profile-main">
+          <view class="skeleton skeleton-line"></view>
+          <view class="skeleton skeleton-line short"></view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:elif="{{!loggedIn}}">
+      <view class="login-state fade-up">
+        <image class="login-icon" src="/assets/icons/wechat.png" />
+        <text class="login-title">一键微信登录</text>
+        <text class="login-desc">{{loginError || '登录后查看专属邀请码、门店信息和我的卡券'}}</text>
+        <view class="login-agree-line">
+          <checkbox-group class="login-check-group" bindchange="onAgreeChange">
+            <label class="login-check-label">
+              <checkbox value="agree" checked="{{agreed}}" color="#f25e0d" />
+              <text>我已阅读并同意</text>
+            </label>
+          </checkbox-group>
+          <text class="login-link" data-type="terms" catchtap="onDoc">《用户协议》</text>
+          <text class="login-link" data-type="privacy" catchtap="onDoc">《隐私政策》</text>
+        </view>
+        <view class="login-btn {{loggingIn ? 'is-disabled' : ''}}" bindtap="onLogin">{{loggingIn ? '登录中…' : '微信一键登录'}}</view>
+      </view>
+      <view class="guest-manual" bindtap="onManual">
+        <image class="guest-manual-icon" src="/assets/icons/doc-dark.png" />
+        <text>使用手册</text>
+        <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="profile-card fade-up">
+        <view class="avatar-ring">
+          <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-fallback">
+            <image class="avatar-icon" src="/assets/icons/user-dark.png" />
+          </view>
+        </view>
+        <view class="profile-main">
+          <text class="nickname">{{user.nickname || '未设置昵称'}}</text>
+          <view class="vehicle-pill" wx:if="{{user.vehicle}}">
+            <image class="vehicle-icon" src="/assets/icons/car-dark.png" />
+            <text>{{user.vehicle.brandName}} {{user.vehicle.modelName}}</text>
+          </view>
+          <text class="profile-sub" wx:if="{{user.storeName}}">{{user.storeName}}</text>
+        </view>
+        <view class="edit-btn" bindtap="onProfile">
+          <image class="edit-icon" src="/assets/icons/edit-dark.png" />
+        </view>
+      </view>
+
+      <view class="invite-card fade-up delay-1">
+        <view class="invite-main">
+          <text class="invite-label">我的专属邀请码</text>
+          <text class="invite-hint">客户到店出示，即可享受我的卡券优惠</text>
+          <text class="invite-code">{{user.inviteCode}}</text>
+        </view>
+        <view class="invite-copy" bindtap="copyInvite">复制</view>
+      </view>
+
+      <view class="menu-card fade-up delay-2">
+        <view class="menu-row" bindtap="onCoupons">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/ticket-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">我的卡券</text>
+            <text class="menu-sub">查看可用优惠与适用产品</text>
+          </view>
+          <text class="menu-badge" wx:if="{{couponCount}}">{{couponCount}}</text>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+        <view class="menu-line"></view>
+        <view class="menu-row" bindtap="onProfile">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/user-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">个人信息</text>
+            <text class="menu-sub">头像、昵称、车型与门店</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+      </view>
+
+      <view class="menu-card fade-up delay-2">
+        <view class="menu-row" bindtap="onManual">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/doc-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">使用手册</text>
+            <text class="menu-sub">第一次使用先看这里</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+        <view class="menu-line"></view>
+        <view class="menu-row" data-type="privacy" bindtap="onDoc">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/shield-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">隐私政策</text>
+            <text class="menu-sub">了解我们如何保护你的信息</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+        <view class="menu-line"></view>
+        <view class="menu-row" data-type="terms" bindtap="onDoc">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/doc-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">用户协议</text>
+            <text class="menu-sub">服务条款与使用约定</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+      </view>
+
+      <view class="menu-card fade-up delay-3">
+        <view class="menu-row" bindtap="onLogout">
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/logout-dark.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title">退出登录</text>
+            <text class="menu-sub">退出当前微信账号</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+        <view class="menu-line"></view>
+        <view class="menu-row" bindtap="onDeleteAccount">
+          <view class="menu-icon-wrap is-danger">
+            <image class="menu-icon" src="/assets/icons/trash-danger.png" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-title is-danger">注销账号</text>
+            <text class="menu-sub">清除个人资料，不可恢复</text>
+          </view>
+          <image class="menu-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+      </view>
+    </block>
+
+    <view class="merchant-entry fade-up" bindtap="onMerchant">
+      <image class="merchant-icon" src="/assets/icons/store-dark.png" />
+      <text class="merchant-text">进入商家工作台</text>
+      <image class="merchant-chev" src="/assets/icons/chevron-right-dark.png" />
+    </view>
+  </view>
+  <view class="bottom-space"></view>
+</view>

@@ -1,0 +1,86 @@
+<view class="m-page theme-merchant login-page">
+  <view class="lg-ambient"></view>
+
+  <nav-bar theme="light">
+    <view slot="left" class="lg-lockup">
+      <text class="lg-lockup-rich">RICH</text>
+      <text class="lg-lockup-millet">MILLET</text>
+    </view>
+  </nav-bar>
+
+  <view class="lg-hero">
+    <view class="lg-mark">
+      <text class="lg-mark-text">R</text>
+    </view>
+    <text class="lg-eyebrow">MERCHANT CONSOLE</text>
+    <text class="lg-title">商家工作台</text>
+    <text class="lg-desc">车型、服务、品牌、产品、卡券与核销，都在这里维护。</text>
+  </view>
+
+  <view class="lg-card">
+    <view class="m-field {{phoneError ? 'm-field-error' : ''}}">
+      <view class="m-label">
+        <view class="m-required"></view>
+        <text>手机号</text>
+      </view>
+      <input
+        class="m-input"
+        type="number"
+        maxlength="11"
+        value="{{phone}}"
+        placeholder="请输入登录手机号"
+        placeholder-class="m-input-placeholder"
+        bindinput="onPhoneInput"
+      />
+      <text class="m-error-text" wx:if="{{phoneError}}">{{phoneError}}</text>
+    </view>
+
+    <view class="m-field {{passwordError ? 'm-field-error' : ''}}">
+      <view class="m-label">
+        <view class="m-required"></view>
+        <text>密码</text>
+      </view>
+      <view class="lg-pwd">
+        <input
+          class="m-input lg-pwd-input"
+          password="{{!showPwd}}"
+          maxlength="64"
+          value="{{password}}"
+          placeholder="请输入登录密码"
+          placeholder-class="m-input-placeholder"
+          confirm-type="done"
+          bindinput="onPasswordInput"
+          bindconfirm="onSubmit"
+        />
+        <view class="lg-pwd-toggle" bindtap="onTogglePwd" hover-class="lg-hover">
+          <image class="lg-pwd-icon" src="/assets/icons/{{showPwd ? 'eye-off-dark' : 'eye-dark'}}.png" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="m-error-text" wx:if="{{passwordError}}">{{passwordError}}</text>
+    </view>
+
+    <view class="lg-error" wx:if="{{errorMessage}}">
+      <image class="lg-error-icon" src="/assets/icons/info-danger.png" mode="aspectFit" />
+      <text class="lg-error-text">{{errorMessage}}</text>
+    </view>
+
+    <view class="m-btn m-btn-primary lg-submit {{submitting ? 'is-disabled' : ''}}" bindtap="onSubmit" hover-class="lg-btn-hover">
+      <text>{{submitting ? '登录中…' : '登 录'}}</text>
+    </view>
+
+    <view class="lg-forgot" bindtap="onForgot" hover-class="lg-hover">
+      <text>忘记密码？</text>
+    </view>
+
+    <view class="lg-restrict">
+      <image class="lg-restrict-icon" src="/assets/icons/shield-dark.png" mode="aspectFit" />
+      <text>仅限门店工作人员使用</text>
+    </view>
+  </view>
+
+  <view class="lg-foot">
+    <text class="lg-foot-brand">RICH MILLET</text>
+    <text class="lg-foot-text">门店销售专属产品与优惠工具</text>
+    <text class="lg-back-sales" bindtap="onBackToSales">返回销售端</text>
+  </view>
+</view>

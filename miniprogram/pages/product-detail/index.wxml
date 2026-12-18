@@ -1,0 +1,195 @@
+<view class="page detail-page">
+  <view class="ambient"></view>
+
+  <nav-bar back title="产品详情" />
+
+  <block wx:if="{{loading}}">
+    <view class="hero-skeleton skeleton"></view>
+    <view class="body">
+      <view class="skeleton sk-line sk-line-lg"></view>
+      <view class="skeleton sk-line"></view>
+      <view class="skeleton sk-line sk-line-sm"></view>
+      <view class="skeleton sk-card"></view>
+      <view class="skeleton sk-card"></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{loadError}}">
+    <view class="state-wrap">
+      <empty-state
+        icon="refresh"
+        title="产品详情加载失败"
+        desc="{{loadError}}"
+        actionText="重新加载"
+        bind:action="onRetry"
+      />
+    </view>
+  </block>
+
+  <block wx:elif="{{!product}}">
+    <view class="state-wrap">
+      <empty-state
+        icon="box"
+        title="产品不存在"
+        desc="该产品可能已下架，可以返回产品页看看其他专属产品。"
+        actionText="返回上一页"
+        bind:action="onBack"
+      />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="hero fade-up" style="height: {{heroHeight}}rpx;">
+      <swiper
+        wx:if="{{hasCases}}"
+        class="hero-swiper"
+        current="{{caseIndex}}"
+        circular="{{cases.length > 1}}"
+        duration="380"
+        bindchange="onCaseChange"
+      >
+        <swiper-item wx:for="{{cases}}" wx:key="key" data-index="{{index}}" bindtap="onPreviewCase">
+          <view class="hero-slide">
+            <media-image src="{{item.displayUrl || item.url}}" mode="aspectFit" background="{{true}}" lazy="{{index !== caseIndex}}" />
+          </view>
+        </swiper-item>
+      </swiper>
+      <view wx:else class="hero-empty">
+        <image class="hero-empty-icon" src="/assets/icons/image-dark.png" />
+        <text class="hero-empty-text">施工影像完善中</text>
+      </view>
+      <view class="hero-vignette"></view>
+      <view class="hero-dots" wx:if="{{cases.length > 1}}">
+        <view
+          class="hero-dot {{caseIndex === index ? 'is-on' : ''}}"
+          wx:for="{{cases}}"
+          wx:key="key"
+        ></view>
+      </view>
+      <view class="hero-count" wx:if="{{cases.length > 1}}">{{caseIndex + 1}} / {{cases.length}}</view>
+    </view>
+
+    <view class="case-caption" wx:if="{{caseCaption}}">{{caseCaption}}</view>
+
+    <view class="body">
+      <view class="chips" wx:if="{{chips.length}}">
+        <view class="chip" wx:for="{{chips}}" wx:key="key">
+          <text class="chip-text">{{item.label}}</text>
+        </view>
+      </view>
+
+      <text class="product-name">{{product.name}}</text>
+
+      <view class="price-row">
+        <price-text value="{{price}}" note="{{priceNote}}" size="lg" />
+      </view>
+
+      <text class="recommend" wx:if="{{recommend}}">{{recommend}}</text>
+
+      <view class="section" wx:if="{{hasDescription}}">
+        <view class="section-head">
+          <text class="section-title">描述</text>
+          <view class="section-rule"></view>
+        </view>
+        <text class="paragraph">{{description}}</text>
+      </view>
+
+      <view class="card tips-card" wx:if="{{hasTips}}">
+        <view class="card-head">
+          <image class="card-icon" src="/assets/icons/info-orange.png" />
+          <text class="card-title">温馨提示</text>
+        </view>
+        <text class="card-text">{{tips}}</text>
+      </view>
+
+      <view class="card discount-card" wx:if="{{hasCoupons}}">
+        <view class="card-head">
+          <image class="card-icon" src="/assets/icons/ticket-orange.png" />
+          <text class="card-title">专属优惠</text>
+        </view>
+        <view class="coupon-item" wx:for="{{coupons}}" wx:key="id">
+          <view class="coupon-item-main">
+            <text class="discount-text">{{item.productText || item.name}}</text>
+            <text class="coupon-name" wx:if="{{item.name && item.name !== item.productText}}">{{item.name}}</text>
+          </view>
+          <view class="coupon-price" wx:if="{{item.discountedPrice !== item.originalPrice}}">
+            <text class="coupon-origin">¥{{item.originalPrice / 100}}</text>
+            <text class="coupon-now">¥{{item.discountedPrice / 100}}</text>
+          </view>
+        </view>
+        <text class="coupon-hint">客户使用销售邀请码到店，由门店工作人员核销后享受优惠</text>
+      </view>
+
+      <view class="card discount-card login-discount" wx:elif="{{!loggedIn}}" bindtap="onLogin">
+        <view class="card-head">
+          <image class="card-icon" src="/assets/icons/ticket-orange.png" />
+          <text class="card-title">专属优惠</text>
+        </view>
+        <text class="card-text">登录销售账号后，查看该产品可用的专属优惠。</text>
+        <view class="login-discount-btn">去登录</view>
+      </view>
+
+      <view class="section" wx:if="{{hasSpecs}}">
+        <view class="section-head">
+          <text class="section-title">详细参数</text>
+          <view class="section-rule"></view>
+        </view>
+        <view class="spec-table">
+          <view class="spec-row" wx:for="{{specsPreview}}" wx:key="key">
+            <text class="spec-label">{{item.label}}</text>
+            <text class="spec-value">{{item.value}}</text>
+          </view>
+        </view>
+        <view class="more-btn" bindtap="onViewSpecs" hover-class="more-hover">
+          <image class="more-icon" src="/assets/icons/doc-dark.png" />
+          <text class="more-text">查看全部参数</text>
+          <text class="more-count">{{specsTotal}} 项</text>
+          <image class="more-chev" src="/assets/icons/chevron-right-dark.png" />
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{hasRelated}}">
+        <view class="section-head">
+          <text class="section-title">相关信息</text>
+          <view class="section-rule"></view>
+        </view>
+        <view class="blocks">
+          <block wx:for="{{relatedBlocks}}" wx:key="key">
+            <text wx:if="{{item.type === 'text'}}" class="paragraph">{{item.text}}</text>
+            <view
+              wx:else
+              class="block-image"
+            >
+              <view class="block-media" style="height: {{item.displayHeight}}rpx;">
+                <media-image src="{{item.url}}" mode="aspectFit" background="{{true}}" radius="24rpx" />
+              </view>
+              <text class="block-caption" wx:if="{{item.caption}}">{{item.caption}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{hasDetail}}">
+        <view class="section-head">
+          <text class="section-title">详细介绍</text>
+          <view class="section-rule"></view>
+        </view>
+        <view class="blocks blocks-full">
+          <block wx:for="{{detailBlocks}}" wx:key="key">
+            <text wx:if="{{item.type === 'text'}}" class="paragraph">{{item.text}}</text>
+            <view
+              wx:else
+              class="block-image"
+            >
+              <view class="block-media" style="height: {{item.displayHeight}}rpx;">
+                <media-image src="{{item.url}}" mode="aspectFit" background="{{true}}" radius="0" />
+              </view>
+              <text class="block-caption" wx:if="{{item.caption}}">{{item.caption}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+

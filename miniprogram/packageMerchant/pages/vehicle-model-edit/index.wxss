@@ -1,0 +1,63 @@
+@import "../../../styles/merchant.wxss";
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: #f3f4f6;
+  border: 1rpx solid #e6e8ec;
+}
+
+.brand-chip-icon {
+  width: 28rpx;
+  height: 28rpx;
+  opacity: 0.6;
+}
+
+.brand-chip-text {
+  font-size: 23rpx;
+  color: var(--ink-2);
+}
+
+.field-foot {
+  margin-top: 8rpx;
+}
+
+.counter {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-required.is-optional {
+  background: transparent;
+  border: 1rpx solid #c9bca9;
+  width: 10rpx;
+  height: 10rpx;
+}
+
+.m-btn.is-loading {
+  opacity: 0.72;
+}
+
+.save-hover {
+  opacity: 0.9;
+}
+
+.btn-spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: btnSpin 700ms linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,149 @@
+@import "../../../styles/merchant.wxss";
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 24rpx 32rpx 8rpx;
+}
+
+.page-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.page-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.page-head-btn {
+  flex-shrink: 0;
+  padding: 0 28rpx;
+}
+
+.m-btn-hover {
+  opacity: 0.86;
+}
+
+.m-list {
+  padding-top: 16rpx;
+}
+
+.brand-card {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  background: #ffffff;
+  border: 1rpx solid #ecedf0;
+  border-radius: 24rpx;
+  padding: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(18, 22, 28, 0.04);
+}
+
+.brand-logo {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1rpx solid #e8ddcb;
+}
+
+.brand-logo-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+}
+
+.brand-logo-text {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  padding: 0 6rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.brand-meta-row .m-chip {
+  height: 40rpx;
+  padding: 0 14rpx;
+  font-size: 20rpx;
+}
+
+.brand-sort {
+  font-size: 20rpx;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-ops {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.brand-ops .m-icon-btn {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.brand-ops .m-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.m-icon-btn.is-danger {
+  background: rgba(217, 83, 79, 0.06);
+  border-color: rgba(217, 83, 79, 0.22);
+}
+
+.m-icon-btn-hover {
+  transform: scale(0.94);
+}
+
+.m-btn.is-loading {
+  opacity: 0.72;
+}
+
+.sheet-btn-hover {
+  opacity: 0.9;
+}

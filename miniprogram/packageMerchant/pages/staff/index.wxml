@@ -1,0 +1,66 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back title="员工账号" border />
+  <view class="page-content">
+    <view class="page-head">
+      <view>
+        <text class="page-title">员工账号</text>
+        <text class="page-sub">老板可以新增店长、停用账号和重置密码</text>
+      </view>
+      <view class="add-btn" bindtap="openCreate">
+        <image class="add-icon" src="/assets/icons/plus.png" />
+        <text>新增店长</text>
+      </view>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="skeleton" wx:for="{{[1,2]}}" wx:key="*this"></view>
+    </block>
+    <block wx:elif="{{error}}">
+      <empty-state theme="light" icon="refresh" title="加载失败" desc="{{error}}" actionText="重新加载" bind:action="onRetry" />
+    </block>
+    <block wx:else>
+      <view class="staff-card" wx:for="{{items}}" wx:key="id">
+        <view class="staff-main">
+          <view class="staff-name-row">
+            <text class="staff-name">{{item.name || '未填写姓名'}}</text>
+            <text class="role-tag {{item.role === 'owner' ? 'is-owner' : ''}}">{{item.role === 'owner' ? '老板' : '店长'}}</text>
+            <text class="status-tag {{item.status === 'disabled' ? 'is-disabled' : ''}}">{{item.status === 'disabled' ? '已停用' : '正常'}}</text>
+          </view>
+          <text class="staff-phone">{{item.phone}}</text>
+        </view>
+        <view class="staff-ops" wx:if="{{item.role !== 'owner'}}">
+          <text class="op-btn" data-id="{{item.id}}" bindtap="openEdit">编辑</text>
+          <text class="op-btn is-danger" data-id="{{item.id}}" bindtap="onDisable" wx:if="{{item.status !== 'disabled'}}">停用</text>
+        </view>
+      </view>
+      <view class="tip-card">老板账号不能在页面内停用或降级；店长账号可以管理内容、卡券、销售和核销。</view>
+    </block>
+  </view>
+
+  <ui-sheet show="{{showSheet}}" title="{{editingId ? '编辑员工' : '新增店长'}}" bind:close="onClose">
+    <view class="form">
+      <view class="form-field">
+        <text class="form-label">姓名</text>
+        <input class="form-input" maxlength="32" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="如：李店长" />
+      </view>
+      <view class="form-field">
+        <text class="form-label">手机号</text>
+        <input class="form-input" type="number" maxlength="11" value="{{form.phone}}" data-field="phone" bindinput="onInput" placeholder="11 位手机号" disabled="{{editingId > 0}}" />
+      </view>
+      <view class="form-field" wx:if="{{!editingId}}">
+        <text class="form-label">初始密码</text>
+        <input class="form-input" password value="{{form.password}}" data-field="password" bindinput="onInput" placeholder="8~32 位，包含字母和数字" />
+      </view>
+      <view class="form-field" wx:if="{{editingId}}">
+        <text class="form-label">重置密码（留空则不修改）</text>
+        <input class="form-input" password value="{{form.newPassword}}" data-field="newPassword" bindinput="onInput" placeholder="8~32 位，包含字母和数字" />
+      </view>
+      <view class="status-row" wx:if="{{editingId}}">
+        <text class="form-label">账号状态</text>
+        <switch checked="{{form.status === 'active'}}" color="#f25e0d" bindchange="onStatusChange" />
+      </view>
+      <view class="form-error" wx:if="{{formError}}">{{formError}}</view>
+      <view class="save-btn" bindtap="onSave">{{saving ? '保存中…' : '保存员工账号'}}</view>
+    </view>
+  </ui-sheet>
+</view>

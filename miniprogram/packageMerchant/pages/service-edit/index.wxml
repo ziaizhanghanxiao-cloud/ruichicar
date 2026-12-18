@@ -1,0 +1,237 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="{{pageTitle}}" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载服务…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="服务加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="loadAll"
+  />
+
+  <block wx:else>
+    <view class="m-section fade-up">
+      <view class="m-section-title">基础信息</view>
+      <view class="m-section-sub">客户端首页「专属服务」卡片内容</view>
+      <view class="m-divider"></view>
+
+      <view class="m-field {{errors.name ? 'm-field-error' : ''}}" id="field-name">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>服务名称</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.name}}"
+          data-field="name"
+          bindinput="onInput"
+          placeholder="如 窗膜 / 改色 / 洗美"
+          placeholder-class="m-input-placeholder"
+          maxlength="16"
+        />
+        <view class="m-error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+        <view class="m-hint">1~16 个字符，作为客户端服务卡片标题</view>
+      </view>
+
+      <view class="m-field {{errors.slogan ? 'm-field-error' : ''}}" id="field-slogan">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>8 字标语</text>
+          <text class="counter slogan-counter {{sloganCount === 8 ? 'is-ok' : ''}}">{{sloganCount}}/8</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.slogan}}"
+          data-field="slogan"
+          bindinput="onInput"
+          placeholder="如 隔热防晒 视野在线"
+          placeholder-class="m-input-placeholder"
+          maxlength="32"
+        />
+        <view class="m-error-text" wx:if="{{errors.slogan}}">{{errors.slogan}}</view>
+        <view class="m-hint">去掉空格后必须恰好 8 个字，中间可以用空格分词</view>
+      </view>
+
+      <view class="m-field {{errors.intro ? 'm-field-error' : ''}}" id="field-intro">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>介绍语</text>
+        </view>
+        <textarea
+          class="m-textarea"
+          value="{{form.intro}}"
+          data-field="intro"
+          bindinput="onInput"
+          placeholder="如 隔热降温不闷车，雨夜行车视野依旧清晰。"
+          placeholder-class="m-input-placeholder"
+          maxlength="80"
+        />
+        <view class="m-row-between field-foot">
+          <view class="m-error-text" wx:if="{{errors.intro}}">{{errors.intro}}</view>
+          <text class="counter">{{introCount}}/80</text>
+        </view>
+        <view class="m-hint">客户端最多展示两行，建议 20~40 字</view>
+      </view>
+
+      <view class="m-field {{errors.image ? 'm-field-error' : ''}}" id="field-image">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>服务配图</text>
+        </view>
+        <image-picker value="{{images}}" max="{{1}}" as="staff" bind:change="onImageChange" />
+        <view class="m-error-text" wx:if="{{errors.image}}">{{errors.image}}</view>
+        <view class="m-hint">客户端首页两列卡片大图，建议使用横向环境图</view>
+      </view>
+
+      <view class="m-field {{errors.sort ? 'm-field-error' : ''}}" id="field-sort">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>排序</text>
+        </view>
+        <input
+          class="m-input"
+          type="number"
+          value="{{form.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+          placeholder="数字越小越靠前"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.sort}}">{{errors.sort}}</view>
+      </view>
+    </view>
+
+    <view class="m-section {{errors.brands ? 'is-error' : ''}}" id="field-brands">
+      <view class="m-section-title">
+        <text>该服务下的品牌</text>
+        <text class="brands-count">{{brandRows.length}} 个</text>
+      </view>
+      <view class="m-section-sub">品牌按顺序展示，推荐语会显示在客户端品牌列表</view>
+      <view class="m-divider"></view>
+
+      <view class="brand-empty" wx:if="{{!brandRows.length}}">
+        <image class="brand-empty-icon" src="/assets/icons/bag-dark.png" />
+        <text class="brand-empty-text">还未关联品牌，添加后会展示在客户端</text>
+      </view>
+
+      <view class="brand-row" wx:for="{{brandRows}}" wx:key="brandId">
+        <view class="brand-row-head">
+          <view class="brand-logo">
+            <media-image wx:if="{{item.logo && item.logo.url}}" src="{{item.logo.url}}" mode="aspectFit" radius="12rpx" />
+            <view wx:else class="brand-logo-empty">
+              <text class="brand-logo-text">{{item.name}}</text>
+            </view>
+          </view>
+          <view class="brand-row-main">
+            <text class="brand-row-name">{{item.name}}</text>
+            <text class="brand-row-meta">推荐语 {{item.recommend.length}}/120</text>
+          </view>
+          <view class="brand-row-ops">
+            <view
+              class="m-icon-btn {{index === 0 ? 'is-disabled' : ''}}"
+              data-index="{{index}}"
+              data-dir="-1"
+              catchtap="onMoveBrand"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/arrow-up-dark.png" />
+            </view>
+            <view
+              class="m-icon-btn {{index === brandRows.length - 1 ? 'is-disabled' : ''}}"
+              data-index="{{index}}"
+              data-dir="1"
+              catchtap="onMoveBrand"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/arrow-down-dark.png" />
+            </view>
+            <view
+              class="m-icon-btn is-danger"
+              data-index="{{index}}"
+              catchtap="onRemoveBrand"
+              hover-class="m-icon-btn-hover"
+            >
+              <image class="m-icon" src="/assets/icons/trash-danger.png" />
+            </view>
+          </view>
+        </view>
+        <textarea
+          class="m-textarea brand-recommend"
+          value="{{item.recommend}}"
+          data-index="{{index}}"
+          bindinput="onRecommendInput"
+          placeholder="填写推荐语（1~120 字），如 高端窗膜代表，隔热性能强悍"
+          placeholder-class="m-input-placeholder"
+          maxlength="120"
+        />
+      </view>
+
+      <view class="m-error-text" wx:if="{{errors.brands}}">{{errors.brands}}</view>
+
+      <view class="m-btn m-btn-ghost brand-add" bindtap="onOpenBrandSheet" hover-class="brand-add-hover">
+        <image class="brand-add-icon" src="/assets/icons/plus-dark.png" />
+        <text>添加品牌</text>
+      </view>
+    </view>
+
+    <view class="m-bottom-space"></view>
+    <view class="m-bottom-bar">
+      <view class="m-btn m-btn-primary m-flex-1 {{saving ? 'is-loading' : ''}}" bindtap="onSave" hover-class="save-hover">
+        <view class="btn-spinner" wx:if="{{saving}}"></view>
+        <text>{{saving ? '保存中…' : '保存服务'}}</text>
+      </view>
+    </view>
+
+    <ui-sheet
+      show="{{sheetShow}}"
+      title="从品牌库添加"
+      subtitle="可多选，添加后请逐条填写推荐语"
+      theme="light"
+      bind:close="onSheetClose"
+    >
+      <empty-state
+        wx:if="{{!sheetList.length}}"
+        theme="light"
+        icon="bag"
+        title="没有可添加的品牌"
+        desc="品牌库中的品牌都已关联，或品牌库还没有品牌"
+        actionText="去品牌库"
+        bind:action="onGoBrands"
+      />
+      <block wx:else>
+        <view
+          class="sheet-brand"
+          wx:for="{{sheetList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onToggleSheetBrand"
+          hover-class="sheet-brand-hover"
+        >
+          <view class="sheet-brand-logo">
+            <media-image wx:if="{{item.logo && item.logo.url}}" src="{{item.logo.url}}" mode="aspectFit" />
+            <view wx:else class="sheet-brand-logo-empty">
+              <text class="brand-logo-text">{{item.name}}</text>
+            </view>
+          </view>
+          <view class="sheet-brand-main">
+            <text class="sheet-brand-name">{{item.name}}</text>
+            <text class="sheet-brand-meta">{{item.productCount}} 款产品</text>
+          </view>
+          <view class="sheet-check {{item.picked ? 'is-picked' : ''}}">
+            <image wx:if="{{item.picked}}" class="sheet-check-icon" src="/assets/icons/check.png" />
+          </view>
+        </view>
+        <view class="m-sheet-actions">
+          <view class="m-btn m-btn-primary m-flex-1" bindtap="onConfirmSheet">
+            <text>添加品牌</text>
+            <text wx:if="{{sheetCount}}">（{{sheetCount}}）</text>
+          </view>
+        </view>
+      </block>
+    </ui-sheet>
+  </block>
+</view>

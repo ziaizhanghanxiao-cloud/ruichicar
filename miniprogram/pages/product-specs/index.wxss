@@ -1,0 +1,217 @@
+page {
+  background: #ffffff;
+}
+
+.specs-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--ink);
+  padding-bottom: 48rpx;
+}
+
+.content {
+  padding: 24rpx 32rpx 0;
+}
+
+/* 顶部产品信息 */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--line);
+  border-radius: 32rpx;
+  box-shadow: var(--shadow-soft);
+}
+
+.head-media {
+  width: 132rpx;
+  height: 132rpx;
+  flex-shrink: 0;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.head-media-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+}
+
+.head-media-icon {
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.3;
+}
+
+.head-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.head-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.head-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: var(--orange);
+  background: rgba(242, 94, 13, 0.08);
+  border: 1rpx solid rgba(242, 94, 13, 0.2);
+}
+
+.tag-soft {
+  color: var(--ink-2);
+  background: var(--bg-soft);
+  border-color: var(--line);
+}
+
+/* 参数表格 */
+.spec-card {
+  margin-top: 24rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  background: var(--surface-strong);
+  border: 1rpx solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.spec-head {
+  display: flex;
+  align-items: center;
+  padding: 0 28rpx;
+  height: 76rpx;
+  background: var(--bg-soft);
+  border-bottom: 1rpx solid var(--line);
+}
+
+.spec-th {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+}
+
+.spec-th-label {
+  width: 40%;
+  flex-shrink: 0;
+}
+
+.spec-th-value {
+  flex: 1;
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  min-height: 88rpx;
+  padding: 20rpx 28rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #f2f3f5;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row.is-alt {
+  background: #fafbfc;
+}
+
+.spec-label {
+  width: 40%;
+  flex-shrink: 0;
+  padding-right: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.spec-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+/* 页脚 */
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 48rpx 0 24rpx;
+}
+
+.foot-line {
+  width: 64rpx;
+  height: 2rpx;
+  background: var(--line);
+}
+
+.foot-text {
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: var(--ink-3);
+}
+
+/* 状态与骨架 */
+.state-wrap {
+  padding-top: 48rpx;
+}
+
+.sk-cover {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 24rpx;
+  flex-shrink: 0;
+}
+
+.sk-line {
+  height: 24rpx;
+  border-radius: 12rpx;
+  width: 60%;
+}
+
+.sk-line-lg {
+  height: 34rpx;
+  width: 86%;
+}
+
+.skeleton-card {
+  padding: 0;
+}
+
+.sk-row {
+  height: 88rpx;
+  border-radius: 0;
+}

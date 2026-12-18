@@ -1,0 +1,91 @@
+<view class="ln" wx:if="{{show}}">
+  <view class="ln-mask" catchtouchmove="noop"></view>
+
+  <view class="ln-stage">
+    <view class="ln-close" bindtap="onClose" hover-class="ln-close-hover">
+      <text class="ln-close-x">×</text>
+    </view>
+
+    <block wx:if="{{phase !== 'reading'}}">
+      <view class="env-scene {{phase === 'opening' ? 'is-opening' : ''}}">
+        <view class="env">
+          <view class="env-back"></view>
+
+          <view class="env-letter">
+            <text class="env-letter-kicker">RICH AUTO</text>
+            <text class="env-letter-title">小米车主专属权益</text>
+            <view class="env-letter-rule"></view>
+            <text class="env-letter-sub">致 小米车主</text>
+          </view>
+
+          <view class="env-front"></view>
+          <view class="env-fold env-fold-left"></view>
+          <view class="env-fold env-fold-right"></view>
+          <view class="env-flap"></view>
+
+          <view class="env-seal" bindtap="onOpen" hover-class="env-seal-hover">
+            <text class="env-seal-brand">RICH</text>
+            <text class="env-seal-sub">瑞驰养车</text>
+          </view>
+        </view>
+
+        <view class="env-tip" wx:if="{{phase === 'closed'}}">点击印章 · 开启专属信件</view>
+        <view class="env-tip is-loading" wx:else>正在展开信件…</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="letter">
+        <view class="letter-head">
+          <view class="letter-head-left">
+            <text class="letter-brand">RICH AUTO</text>
+            <text class="letter-sub">小米车主专属权益</text>
+          </view>
+          <text class="letter-page-no">{{page + 1}} / {{pages.length}}</text>
+        </view>
+
+        <view class="letter-body" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+          <view class="letter-paper {{pageAnim}}" wx:if="{{currentPage}}">
+            <view
+              class="letter-block {{block.type === 'bullet' ? 'is-bullet' : ''}}"
+              wx:for="{{currentPage.blocks}}"
+              wx:for-item="block"
+              wx:key="key"
+            >
+              <view class="bullet-dot" wx:if="{{block.type === 'bullet'}}"></view>
+              <view class="letter-text">
+                <text
+                  class="letter-seg {{seg.strong ? 'is-strong' : ''}}"
+                  wx:for="{{block.segments}}"
+                  wx:for-item="seg"
+                  wx:key="text"
+                >{{seg.text}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="letter-foot">
+          <block wx:if="{{page < pages.length - 1}}">
+            <view class="swipe-hint">左右滑动翻页</view>
+            <view class="page-dots">
+              <view
+                class="page-dot {{index === page ? 'is-on' : ''}}"
+                wx:for="{{pages}}"
+                wx:key="key"
+              ></view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="letter-actions">
+              <view class="letter-btn is-secondary" bindtap="onClose">关闭</view>
+              <view class="letter-btn is-primary" bindtap="onDismiss">
+                {{dismissing ? '处理中…' : '不再提醒'}}
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

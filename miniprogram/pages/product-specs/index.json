@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#ffffff",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "media-image": "/components/media-image/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationBarTextStyle": "black"
+}

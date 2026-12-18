@@ -1,0 +1,15 @@
+<view class="tabbar {{hidden ? 'is-hidden' : ''}}">
+  <view class="tabbar-inner">
+    <view
+      class="tab-item {{selected === index ? 'is-active' : ''}}"
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      data-index="{{index}}"
+      bindtap="onTap"
+    >
+      <view class="tab-pill"></view>
+      <image class="tab-icon" src="/assets/icons/{{item.icon}}{{selected === index ? '-orange' : '-dark'}}.png" />
+      <text class="tab-label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

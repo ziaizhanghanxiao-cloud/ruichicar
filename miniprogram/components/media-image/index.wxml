@@ -1,0 +1,23 @@
+<view class="mi {{background ? 'has-background' : ''}}" style="border-radius: {{radius}};">
+  <image
+    wx:if="{{displaySrc && !failed && background}}"
+    class="mi-bg"
+    src="{{displaySrc}}"
+    mode="aspectFill"
+    aria-hidden="true"
+  />
+  <view wx:if="{{background}}" class="mi-bg-tint"></view>
+  <image
+    wx:if="{{displaySrc && !failed}}"
+    class="mi-img {{loaded ? 'is-loaded' : ''}}"
+    src="{{displaySrc}}"
+    mode="{{mode}}"
+    lazy-load="{{lazy}}"
+    bindload="onLoad"
+    binderror="onError"
+  />
+  <view wx:if="{{!displaySrc || failed}}" class="mi-fallback">
+    <view class="mi-fallback-glow"></view>
+    <image class="mi-fallback-icon" src="/assets/icons/{{placeholder}}-dark.png" mode="aspectFit" />
+  </view>
+</view>

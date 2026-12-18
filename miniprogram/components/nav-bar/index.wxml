@@ -1,0 +1,24 @@
+<view wx:if="{{fixed}}" class="nav-placeholder" style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+<view
+  class="nav {{fixed ? 'nav-fixed' : ''}} {{transparent ? 'nav-transparent' : ''}} {{theme === 'light' ? 'nav-light' : 'nav-dark'}} {{border ? 'nav-border' : ''}}"
+  style="padding-top: {{statusBarHeight}}px;"
+>
+  <view class="nav-inner" style="height: {{navBarHeight}}px; padding-right: {{menuRight}}px;">
+    <view class="nav-left">
+      <slot name="left"></slot>
+      <view wx:if="{{back}}" class="nav-btn" bindtap="onBack" hover-class="nav-btn-hover">
+        <image class="nav-icon" src="/assets/icons/chevron-left.png" wx:if="{{theme === 'dark'}}" />
+        <image class="nav-icon" src="/assets/icons/chevron-left-dark.png" wx:else />
+      </view>
+      <view wx:if="{{home}}" class="nav-btn" bindtap="onHome" hover-class="nav-btn-hover">
+        <image class="nav-icon" src="/assets/icons/home.png" wx:if="{{theme === 'dark'}}" />
+        <image class="nav-icon" src="/assets/icons/home-dark.png" wx:else />
+      </view>
+    </view>
+    <view class="nav-center {{large ? 'is-large' : ''}}">
+      <text class="nav-title {{wordmark ? 'is-wordmark' : ''}}">{{title}}</text>
+      <text class="nav-sub" wx:if="{{subtitle}}">{{subtitle}}</text>
+    </view>
+    <view class="nav-right"><slot name="right"></slot></view>
+  </view>
+</view>

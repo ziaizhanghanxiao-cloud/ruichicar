@@ -1,0 +1,178 @@
+.benefit-page {
+  min-height: 100vh;
+  position: relative;
+  background: #f7f5f1;
+  color: var(--ink);
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.ambient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 500rpx;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 50% at 100% 0%, rgba(242, 94, 13, 0.06), transparent 70%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 20rpx 32rpx 0;
+}
+
+.coupon-summary {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: #1d1914;
+  box-shadow: 0 16rpx 36rpx rgba(27, 21, 14, 0.16);
+}
+
+.coupon-summary-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7rpx;
+}
+
+.coupon-summary-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #f7eee1;
+}
+
+.coupon-summary-copy {
+  font-size: 22rpx;
+  color: #d2c2ab;
+}
+
+.coupon-summary-scope {
+  margin-top: 3rpx;
+  font-size: 19rpx;
+  color: #9d8e7a;
+}
+
+.coupon-discount {
+  flex-shrink: 0;
+  max-width: 190rpx;
+  text-align: right;
+  font-size: 24rpx;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #ff9149;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #ece8e1;
+  box-shadow: 0 8rpx 22rpx rgba(28, 23, 17, 0.04);
+}
+
+.product-card-hover {
+  background: #fbfaf8;
+}
+
+.product-cover {
+  width: 156rpx;
+  height: 156rpx;
+  flex: 0 0 156rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  background: #f2eee8;
+}
+
+.product-cover-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c4bbb0;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.product-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.product-name {
+  font-size: 27rpx;
+  line-height: 1.42;
+  font-weight: 600;
+  color: #1b1915;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-brand {
+  font-size: 20rpx;
+  color: #978d81;
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10rpx;
+  margin-top: 5rpx;
+}
+
+.product-origin {
+  font-size: 19rpx;
+  color: #b1a79b;
+  text-decoration: line-through;
+}
+
+.product-now {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #f25e0d;
+}
+
+.product-now:only-child {
+  color: #f25e0d;
+}
+
+.product-chev {
+  flex-shrink: 0;
+  color: #b8ad9f;
+  font-size: 34rpx;
+  font-weight: 300;
+}
+
+.product-skeleton {
+  height: 196rpx;
+  margin-top: 18rpx;
+  border-radius: 24rpx;
+}
+
+.load-more,
+.load-end {
+  padding: 28rpx 0 10rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #a79c8e;
+}

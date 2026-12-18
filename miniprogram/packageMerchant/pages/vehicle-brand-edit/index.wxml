@@ -1,0 +1,85 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="{{pageTitle}}" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载品牌…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="品牌加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="retryLoad"
+  />
+
+  <block wx:else>
+    <view class="m-section fade-up">
+      <view class="m-section-title">品牌信息</view>
+      <view class="m-section-sub">客户端首页车型选择区的品牌名称</view>
+      <view class="m-divider"></view>
+
+      <view class="m-field {{errors.name ? 'm-field-error' : ''}}" id="field-name">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>品牌名称</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.name}}"
+          data-field="name"
+          bindinput="onInput"
+          placeholder="如 xiaomi / SKYNOMAD"
+          placeholder-class="m-input-placeholder"
+          maxlength="32"
+        />
+        <view class="m-error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+        <view class="m-hint">1~32 个字符，用于后台与客户端的品牌展示</view>
+      </view>
+
+      <view class="m-field {{errors.nameEn ? 'm-field-error' : ''}}" id="field-nameEn">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>英文名</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.nameEn}}"
+          data-field="nameEn"
+          bindinput="onInput"
+          placeholder="如 XIAOMI（可留空）"
+          placeholder-class="m-input-placeholder"
+          maxlength="32"
+        />
+        <view class="m-error-text" wx:if="{{errors.nameEn}}">{{errors.nameEn}}</view>
+        <view class="m-hint">展示在车型切换的大字标题处，建议使用全大写</view>
+      </view>
+
+      <view class="m-field {{errors.sort ? 'm-field-error' : ''}}" id="field-sort">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>排序</text>
+        </view>
+        <input
+          class="m-input"
+          type="number"
+          value="{{form.sort}}"
+          data-field="sort"
+          bindinput="onInput"
+          placeholder="数字越小越靠前"
+          placeholder-class="m-input-placeholder"
+        />
+        <view class="m-error-text" wx:if="{{errors.sort}}">{{errors.sort}}</view>
+        <view class="m-hint">整数，相同排序按创建顺序展示</view>
+      </view>
+    </view>
+
+    <view class="m-bottom-space"></view>
+    <view class="m-bottom-bar">
+      <view class="m-btn m-btn-primary m-flex-1 {{saving ? 'is-loading' : ''}}" bindtap="onSave" hover-class="save-hover">
+        <view class="btn-spinner" wx:if="{{saving}}"></view>
+        <text>{{saving ? '保存中…' : '保存品牌'}}</text>
+      </view>
+    </view>
+  </block>
+</view>

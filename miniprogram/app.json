@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/products/index",
+    "pages/mine/index",
+    "pages/brand-services/index",
+    "pages/product-detail/index",
+    "pages/product-specs/index",
+    "pages/profile/index",
+    "pages/coupons/index",
+    "pages/doc/index",
+    "pages/manual/index",
+    "pages/search/index",
+    "pages/product-list/index",
+    "pages/benefit-products/index",
+    "pages/ritual/index",
+    "pages/ritual-tablet/index",
+    "pages/ritual-detail/index",
+    "pages/ritual-detail-tablet/index"
+  ],
+  "subpackages": [
+    {
+      "root": "packageMerchant",
+      "pages": [
+        "pages/login/index",
+        "pages/home/index",
+        "pages/vehicles/index",
+        "pages/vehicle-brand-edit/index",
+        "pages/vehicle-model-edit/index",
+        "pages/store/index",
+        "pages/services/index",
+        "pages/service-edit/index",
+        "pages/brands/index",
+        "pages/products/index",
+        "pages/product-edit/index",
+        "pages/coupons/index",
+        "pages/sales/index",
+        "pages/invite-verify/index",
+        "pages/operation-logs/index",
+        "pages/staff/index",
+        "pages/manual/index",
+        "pages/settings/index",
+        "pages/rituals/index",
+        "pages/ritual-edit/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#ffffff",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false,
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8a8f99",
+    "selectedColor": "#f25e0d",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/products/index",
+        "text": "产品"
+      },
+      {
+        "pagePath": "pages/ritual/index",
+        "text": "礼遇"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "media-image": "/components/media-image/index",
+    "ui-sheet": "/components/ui-sheet/index",
+    "empty-state": "/components/empty-state/index",
+    "image-picker": "/components/image-picker/index",
+    "price-text": "/components/price-text/index",
+    "product-row": "/components/product-row/index"
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于门店到店导航"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,50 @@
+/* RICH Millet · 设计令牌（浅色主题，详见 docs/DESIGN.md） */
+
+page {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f9;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-2: #f5f6f8;
+  --surface-solid: #ffffff;
+  --line: #ecedf0;
+  --line-strong: #dfe2e7;
+  --ink: #16171a;
+  --ink-2: #5f6470;
+  --ink-3: #9aa0ab;
+  --orange: #f25e0d;
+  --orange-2: #ff8a3d;
+  --amber: #a9762f;
+  --ok: #2f9e6e;
+  --danger: #d9534f;
+  --on-orange: #ffffff;
+  --shadow: 0 24rpx 64rpx rgba(18, 22, 28, 0.08);
+  --shadow-soft: 0 12rpx 36rpx rgba(18, 22, 28, 0.06);
+  --radius-lg: 40rpx;
+  --radius-md: 32rpx;
+  --radius-sm: 24rpx;
+  --page-pad: 32rpx;
+}
+
+.theme-paper,
+.theme-merchant {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f9;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-2: #f5f6f8;
+  --surface-solid: #ffffff;
+  --line: #ecedf0;
+  --line-strong: #dfe2e7;
+  --ink: #16171a;
+  --ink-2: #5f6470;
+  --ink-3: #9aa0ab;
+  --orange: #f25e0d;
+  --orange-2: #ff8a3d;
+  --amber: #a9762f;
+  --ok: #2f9e6e;
+  --danger: #d9534f;
+  --on-orange: #ffffff;
+  --shadow: 0 24rpx 64rpx rgba(18, 22, 28, 0.08);
+  --shadow-soft: 0 12rpx 36rpx rgba(18, 22, 28, 0.06);
+}

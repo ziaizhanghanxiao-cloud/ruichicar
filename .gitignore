@@ -1,0 +1,13 @@
+node_modules/
+dist/
+cloud-stage/
+.env
+.env.*
+!.env.example
+.seed-media-cache.json
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+project.private.config.json

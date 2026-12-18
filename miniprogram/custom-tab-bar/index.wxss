@@ -1,0 +1,158 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  padding: 0 32rpx;
+  padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  transition: transform 320ms cubic-bezier(0.22, 0.9, 0.28, 1), opacity 240ms ease;
+  pointer-events: none;
+}
+
+.tabbar.is-hidden {
+  transform: translateY(140%);
+  opacity: 0;
+}
+
+/* 液态玻璃底：模糊 + 高饱和 + 低透白 + 亮边 + 折射内阴影 */
+.tabbar-inner {
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 112rpx;
+  border-radius: 999rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 16rpx;
+  background:
+    radial-gradient(120% 180% at 18% -40%, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(60% 120% at 92% 118%, rgba(242, 94, 13, 0.12), rgba(242, 94, 13, 0) 62%),
+    linear-gradient(180deg, rgba(238, 243, 249, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(48rpx) saturate(190%);
+  backdrop-filter: blur(48rpx) saturate(190%);
+  box-shadow:
+    0 18rpx 52rpx rgba(18, 22, 28, 0.2),
+    0 4rpx 12rpx rgba(18, 22, 28, 0.06),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1rpx 0 rgba(255, 255, 255, 0.42),
+    inset 12rpx 0 28rpx rgba(170, 205, 255, 0.1),
+    inset -12rpx 0 28rpx rgba(255, 176, 120, 0.09);
+}
+
+/* 斜向高光：模拟玻璃表面反光 */
+.tabbar-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.08) 22%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.22) 78%, rgba(255, 255, 255, 0.5) 100%),
+    radial-gradient(44% 120% at 8% -20%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(36% 100% at 88% 130%, rgba(242, 94, 13, 0.18), rgba(242, 94, 13, 0) 66%);
+}
+
+/* 折射边缘：内圈亮边 + 底部柔光 */
+.tabbar-inner::after {
+  content: '';
+  position: absolute;
+  inset: 1rpx;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 1rpx 1rpx 2rpx rgba(255, 255, 255, 0.95),
+    inset -1rpx -1rpx 2rpx rgba(255, 255, 255, 0.28),
+    inset 0 0 40rpx rgba(255, 255, 255, 0.26),
+    inset 0 -12rpx 26rpx rgba(255, 255, 255, 0.12);
+}
+
+.tab-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  height: 88rpx;
+  border-radius: 999rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rpx;
+  transition: transform 180ms ease;
+}
+
+.tab-item:active {
+  transform: scale(0.94);
+}
+
+/* 选中项：液态玻璃胶囊，带高光与橙色折射 */
+.tab-pill {
+  position: absolute;
+  left: 14rpx;
+  right: 14rpx;
+  top: 6rpx;
+  bottom: 6rpx;
+  border-radius: 999rpx;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.12)),
+    radial-gradient(ellipse at 50% 0%, rgba(242, 94, 13, 0.24), rgba(242, 94, 13, 0.04) 72%);
+  border: 1rpx solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1rpx 1rpx rgba(255, 255, 255, 0.95),
+    inset 0 -2rpx 8rpx rgba(242, 94, 13, 0.08),
+    0 6rpx 18rpx rgba(242, 94, 13, 0.13);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+
+.tab-pill::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 2rpx;
+  height: 44%;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+  opacity: 0.75;
+}
+
+.tab-item.is-active .tab-pill {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: relative;
+  z-index: 1;
+  transition: transform 260ms cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+
+.tab-item.is-active .tab-icon {
+  transform: translateY(-2rpx) scale(1.06);
+}
+
+.tab-label {
+  position: relative;
+  z-index: 1;
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+  color: #6f7581;
+  transition: color 220ms ease;
+}
+
+.tab-item.is-active .tab-label {
+  color: #f25e0d;
+}

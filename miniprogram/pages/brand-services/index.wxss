@@ -1,0 +1,183 @@
+.brand-services-page {
+  min-height: 100vh;
+  background: #f7f8fa;
+}
+
+.page-content {
+  padding: 24rpx 32rpx 180rpx;
+}
+
+.brand-hero {
+  width: 100%;
+  height: 252rpx;
+  margin-bottom: 24rpx;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 28rpx;
+  background: #ffffff;
+  border: 1rpx solid #e8ebef;
+  box-shadow: 0 10rpx 26rpx rgba(18, 22, 28, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.brand-hero-fallback {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #9b9185;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 2rpx 4rpx 22rpx;
+}
+
+.section-title {
+  font-size: 40rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #181714;
+}
+
+.section-sub {
+  flex: 0 0 auto;
+  padding-bottom: 4rpx;
+  font-size: 20rpx;
+  color: #9b9185;
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e8ebef;
+  box-shadow: 0 8rpx 22rpx rgba(18, 22, 28, 0.035);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.service-row.is-active {
+  border-color: rgba(242, 94, 13, 0.5);
+  box-shadow: 0 10rpx 28rpx rgba(242, 94, 13, 0.08);
+}
+
+.service-row-hover {
+  transform: scale(0.985);
+}
+
+.service-image {
+  flex: 0 0 auto;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f2f4f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-image-fallback {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #a3a9b3;
+}
+
+.service-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.service-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #181714;
+}
+
+.service-recommend {
+  font-size: 21rpx;
+  line-height: 1.5;
+  color: #776e62;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.service-recommend.is-empty {
+  color: #a3a9b3;
+}
+
+.service-radio {
+  flex: 0 0 auto;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 2rpx solid #d8dde4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-radio.is-on {
+  border-color: #f25e0d;
+  background: #ffffff;
+}
+
+.service-radio-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.cta-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(247, 248, 250, 0.96);
+  border-top: 1rpx solid #ece8e1;
+}
+
+.cta-btn {
+  height: 88rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #ff7a29 0%, #f25e0d 100%);
+  box-shadow: 0 10rpx 24rpx rgba(242, 94, 13, 0.24);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.cta-btn.is-disabled {
+  background: #c9c6c1;
+  box-shadow: none;
+}
+
+.cta-arrow {
+  width: 22rpx;
+  height: 22rpx;
+  opacity: 0.8;
+}
+
+.service-row.skeleton {
+  height: 194rpx;
+  background: linear-gradient(135deg, #f0f1f3 0%, #e7e9ec 100%);
+}

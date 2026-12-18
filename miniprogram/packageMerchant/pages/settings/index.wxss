@@ -1,0 +1,91 @@
+@import "../../../styles/merchant.wxss";
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f2f3f5;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 4rpx;
+}
+
+.info-label {
+  font-size: 25rpx;
+  color: var(--ink-2);
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: var(--ink);
+  text-align: right;
+  word-break: break-all;
+}
+
+.logout-wrap {
+  padding: 40rpx 32rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  gap: 10rpx;
+}
+
+.logout-hover {
+  opacity: 0.88;
+}
+
+.logout-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.logout-hint {
+  font-size: 21rpx;
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.m-btn.is-loading {
+  opacity: 0.72;
+}
+
+.save-hover {
+  opacity: 0.9;
+}
+
+.btn-spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: btnSpin 700ms linear infinite;
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.back-sales-btn {
+  margin-top: 18rpx;
+  height: 78rpx;
+  border-radius: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f6f8;
+  color: var(--ink-2);
+  font-size: 24rpx;
+}

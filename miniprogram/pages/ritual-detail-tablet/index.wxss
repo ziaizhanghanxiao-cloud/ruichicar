@@ -1,0 +1,176 @@
+.detail-page {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.tablet-detail-header {
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.tablet-detail-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+}
+
+.compact-back {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ded7cc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4e5661;
+  font-size: 17px;
+  line-height: 1;
+  background: #fff;
+}
+
+.compact-back-hover {
+  opacity: 0.65;
+}
+
+.compact-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #27303b;
+}
+
+.detail-body {
+  display: flex;
+  gap: 30px;
+  padding: 4px 32px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.article-col {
+  flex: 1;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.with-images .article-col {
+  flex: 0 0 51%;
+}
+
+.image-col {
+  flex: 1;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.detail-title {
+  display: block;
+  font-size: 30px;
+  line-height: 1.22;
+  font-weight: 700;
+  color: #171d26;
+  letter-spacing: 0.5px;
+}
+
+.title-rule {
+  width: 32px;
+  height: 3px;
+  margin: 12px 0 14px;
+  border-radius: 3px;
+  background: #f25e0d;
+}
+
+.block-heading {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.block-paragraph {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #596574;
+  white-space: pre-wrap;
+}
+
+.block-list {
+  margin: 2px 0 10px;
+}
+
+.list-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 3px;
+}
+
+.list-dot {
+  flex: 0 0 auto;
+  width: 4px;
+  height: 4px;
+  margin: 7px 8px 0 1px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.list-text {
+  flex: 1;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: #596574;
+}
+
+.block-divider {
+  height: 1px;
+  margin: 16px 0;
+  background: #edf0f4;
+}
+
+.image-block {
+  margin-bottom: 12px;
+}
+
+.content-image {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: #f1f4f8;
+}
+
+.image-caption {
+  display: block;
+  margin-top: 5px;
+  font-size: 8px;
+  line-height: 1.4;
+  color: #98a2ae;
+}
+
+.article-foot {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0f4;
+  font-size: 8px;
+  line-height: 1.5;
+  color: #a0a9b3;
+}
+
+.state-wrap {
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-title {
+  width: 50%;
+  height: 34px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.sk-line {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}

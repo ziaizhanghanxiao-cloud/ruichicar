@@ -1,0 +1,184 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back="{{true}}" title="{{navTitle}}" />
+
+  <view class="page-head">
+    <view class="page-sub">{{loading ? '正在读取门店产品…' : '共 ' + total + ' 件产品，触底自动加载更多'}}</view>
+  </view>
+
+  <view class="m-toolbar">
+    <view class="m-search">
+      <image class="m-search-icon" src="/assets/icons/search-dark.png" />
+      <input
+        class="search-input"
+        value="{{keywordInput}}"
+        placeholder="搜索产品名称或推荐语"
+        placeholder-class="m-input-placeholder"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view wx:if="{{keywordInput}}" class="search-clear" catchtap="onKeywordClear">
+        <image class="search-clear-icon" src="/assets/icons/close-dark.png" />
+      </view>
+    </view>
+    <view class="filter-btn {{filterCount ? 'is-on' : ''}}" bindtap="onFilterOpen" hover-class="press">
+      <image class="filter-icon" src="{{filterCount ? '/assets/icons/filter.png' : '/assets/icons/filter-dark.png'}}" />
+      <view class="filter-badge" wx:if="{{filterCount}}">{{filterCount}}</view>
+    </view>
+  </view>
+
+  <view class="filter-row" wx:if="{{filterCount}}">
+    <image class="filter-row-icon" src="/assets/icons/filter-dark.png" />
+    <text class="filter-summary">{{filterSummary}}</text>
+    <text class="filter-clear" catchtap="onClearFilters">清除筛选</text>
+  </view>
+
+  <!-- 首次加载骨架 -->
+  <view class="m-list" wx:if="{{loading}}">
+    <view class="p-skel" wx:for="{{[1, 2, 3]}}" wx:key="*this">
+      <view class="skeleton p-skel-thumb"></view>
+      <view class="p-skel-main">
+        <view class="skeleton p-skel-line"></view>
+        <view class="skeleton p-skel-line is-short"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="m-empty" wx:elif="{{error}}">
+    <empty-state
+      theme="light"
+      icon="refresh"
+      title="产品加载失败"
+      desc="{{error}}"
+      actionText="重新加载"
+      bind:action="onRetry"
+    />
+  </view>
+
+  <view class="m-empty" wx:elif="{{empty}}">
+    <empty-state
+      theme="light"
+      icon="box"
+      title="{{emptyTitle}}"
+      desc="{{emptyDesc}}"
+      actionText="{{emptyAction}}"
+      bind:action="onEmptyAction"
+    />
+  </view>
+
+  <block wx:else>
+    <view class="m-list">
+      <view class="p-card" wx:for="{{items}}" wx:key="id">
+        <view class="p-card-top">
+          <view class="p-cover">
+            <media-image src="{{item.coverUrl}}" mode="aspectFill" radius="16rpx" placeholder="image" />
+            <view class="p-cover-tag" wx:if="{{!item.status}}">已下架</view>
+          </view>
+          <view class="p-main">
+            <view class="p-name">{{item.name}}</view>
+            <view class="p-meta">
+              <text class="p-meta-type">{{item.serviceTypeName}}</text>
+              <text class="p-meta-dot">·</text>
+              <text>{{item.brandName}}</text>
+            </view>
+            <view class="p-price-row">
+              <price-text value="{{item.price}}" note="{{item.priceNote}}" size="sm" theme="light" />
+              <text class="p-cases" wx:if="{{item.caseCount}}">{{item.caseCount}} 张案例</text>
+            </view>
+          </view>
+          <view class="p-switch">
+            <switch
+              checked="{{item.status === 1}}"
+              disabled="{{item.switching}}"
+              color="#f25e0d"
+              bindchange="onToggleStatus"
+              data-index="{{index}}"
+            />
+            <text class="p-switch-text {{item.status === 1 ? 'is-on' : ''}}">{{item.status === 1 ? '在架' : '下架'}}</text>
+          </view>
+        </view>
+        <view class="p-card-foot">
+          <text class="p-updated">{{item.updatedText ? '更新于 ' + item.updatedText : '尚未修改过'}}</text>
+          <view class="p-ops">
+            <view class="p-op" hover-class="p-op-hover" data-id="{{item.id}}" bindtap="onEdit">
+              <image class="p-op-icon" src="/assets/icons/edit-dark.png" />
+              <text>编辑</text>
+            </view>
+            <view class="p-op is-danger" hover-class="p-op-hover" data-id="{{item.id}}" bindtap="onDelete">
+              <image class="p-op-icon" src="/assets/icons/trash-danger.png" />
+              <text>删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-tip" wx:if="{{loadingMore}}">正在加载更多…</view>
+    <view class="list-tip" wx:elif="{{!hasMore && items.length > 3}}">已经到底了</view>
+  </block>
+
+  <view class="m-bottom-space"></view>
+  <view class="m-bottom-bar">
+    <view class="m-btn m-btn-primary m-flex-1" bindtap="onCreate" hover-class="press">
+      <image class="btn-icon" src="/assets/icons/plus.png" />
+      <text>新增产品</text>
+    </view>
+  </view>
+
+  <!-- 筛选弹层 -->
+  <ui-sheet
+    show="{{filterOpen}}"
+    theme="light"
+    title="筛选产品"
+    subtitle="可组合服务类型、品牌与上架状态"
+    bind:close="onFilterClose"
+  >
+    <view class="sheet-tip" wx:if="{{optionsLoading}}">筛选选项加载中…</view>
+    <view class="sheet-tip is-error" wx:elif="{{optionsError}}" catchtap="onRetryOptions">{{optionsError}}，点此重试</view>
+
+    <view class="sheet-sec">
+      <view class="sheet-sec-title">服务类型</view>
+      <view class="chip-wrap">
+        <view
+          class="f-chip {{stagedServiceTypeId === item.id ? 'is-on' : ''}}"
+          wx:for="{{serviceTypeOptions}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onStageServiceType"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="sheet-sec">
+      <view class="sheet-sec-title">品牌</view>
+      <view class="chip-wrap">
+        <view
+          class="f-chip {{stagedBrandId === item.id ? 'is-on' : ''}}"
+          wx:for="{{brandOptions}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onStageBrand"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="sheet-sec">
+      <view class="sheet-sec-title">上架状态</view>
+      <view class="chip-wrap">
+        <view
+          class="f-chip {{stagedStatus === item.value ? 'is-on' : ''}}"
+          wx:for="{{statusOptions}}"
+          wx:key="value"
+          data-value="{{item.value}}"
+          bindtap="onStageStatus"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="m-sheet-actions">
+      <view class="m-btn m-btn-ghost m-flex-1" bindtap="onFilterReset">重置</view>
+      <view class="m-btn m-btn-primary m-flex-1" bindtap="onFilterApply">查看结果</view>
+    </view>
+    <view class="sheet-bottom-space"></view>
+  </ui-sheet>
+</view>

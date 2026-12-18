@@ -1,0 +1,170 @@
+<view class="m-page theme-merchant">
+  <nav-bar title="门店信息" back="{{true}}" theme="light" border="{{true}}" />
+
+  <view wx:if="{{loading}}" class="m-loading">正在加载门店信息…</view>
+
+  <empty-state
+    wx:elif="{{loadError}}"
+    theme="light"
+    icon="refresh"
+    title="门店信息加载失败"
+    desc="{{loadError}}"
+    actionText="重新加载"
+    bind:action="load"
+  />
+
+  <block wx:else>
+    <view class="m-section fade-up">
+      <view class="m-section-title">门店资料</view>
+      <view class="m-section-sub">客户端首页的欢迎语与门店标识</view>
+      <view class="m-divider"></view>
+
+      <view class="m-field">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>门店图标</text>
+        </view>
+        <image-picker value="{{images}}" max="{{1}}" as="staff" bind:change="onImageChange" />
+        <view class="m-hint">圆形展示在客户端到店指引卡，建议使用门店 Logo</view>
+      </view>
+
+      <view class="m-field {{errors.name ? 'm-field-error' : ''}}" id="field-name">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>门店名称</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.name}}"
+          data-field="name"
+          bindinput="onInput"
+          placeholder="如 淮南瑞驰养车"
+          placeholder-class="m-input-placeholder"
+          maxlength="32"
+        />
+        <view class="m-error-text" wx:if="{{errors.name}}">{{errors.name}}</view>
+        <view class="m-hint">1~32 个字符，展示在客户端首页</view>
+      </view>
+
+      <view class="m-field {{errors.welcome ? 'm-field-error' : ''}}" id="field-welcome">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>欢迎语</text>
+        </view>
+        <textarea
+          class="m-textarea"
+          value="{{form.welcome}}"
+          data-field="welcome"
+          bindinput="onInput"
+          placeholder="如 专业汽车养护门店，期待你的到来！"
+          placeholder-class="m-input-placeholder"
+          maxlength="80"
+        />
+        <view class="m-row-between field-foot">
+          <view class="m-error-text" wx:if="{{errors.welcome}}">{{errors.welcome}}</view>
+          <text class="counter">{{welcomeCount}}/80</text>
+        </view>
+        <view class="m-hint">最多展示两行，建议 20~40 字</view>
+      </view>
+    </view>
+
+    <view class="m-section">
+      <view class="m-section-title">营业信息</view>
+      <view class="m-section-sub">客户端会展示营业时间与营业状态</view>
+      <view class="m-divider"></view>
+
+      <view class="m-field {{errors.openTime || errors.closeTime ? 'm-field-error' : ''}}" id="field-time">
+        <view class="m-label">
+          <view class="m-required"></view>
+          <text>营业时间</text>
+        </view>
+        <view class="time-row">
+          <picker mode="time" value="{{form.openTime}}" bindchange="onOpenTimeChange">
+            <view class="m-picker time-picker">
+              <text>{{form.openTime}}</text>
+              <image class="m-picker-chev" src="/assets/icons/clock-dark.png" />
+            </view>
+          </picker>
+          <text class="time-sep">至</text>
+          <picker mode="time" value="{{form.closeTime}}" bindchange="onCloseTimeChange">
+            <view class="m-picker time-picker">
+              <text>{{form.closeTime}}</text>
+              <image class="m-picker-chev" src="/assets/icons/clock-dark.png" />
+            </view>
+          </picker>
+        </view>
+        <view class="m-error-text" wx:if="{{errors.openTime}}">{{errors.openTime}}</view>
+        <view class="m-error-text" wx:if="{{errors.closeTime}}">{{errors.closeTime}}</view>
+        <view class="m-hint">每天按该时间段营业，客户端显示为「每天 08:00—18:30」</view>
+      </view>
+
+
+      <view class="m-field">
+        <view class="m-row-between">
+          <view>
+            <view class="m-label">
+              <view class="m-required"></view>
+              <text>营业状态</text>
+            </view>
+            <text class="status-text {{form.openStatus === 1 ? 'is-open' : ''}}">
+              {{form.openStatus === 1 ? '营业中，客户端显示绿色状态点' : '休息中，客户端显示灰色状态点'}}
+            </text>
+          </view>
+          <switch checked="{{form.openStatus === 1}}" color="#C2601C" bindchange="onStatusChange" />
+        </view>
+      </view>
+    </view>
+
+    <view class="m-section {{errors.addressName || errors.addressDetail ? 'is-error' : ''}}" id="field-address">
+      <view class="m-section-title">门店地址</view>
+      <view class="m-section-sub">到店指引将使用该地址与坐标；填写地址后需通过地图选择门店位置</view>
+      <view class="m-divider"></view>
+
+      <view class="addr-card">
+        <view class="addr-head">
+          <image class="addr-pin" src="/assets/icons/pin-dark.png" />
+          <view class="addr-main">
+            <text class="addr-name">{{form.addressName || '尚未选择门店位置'}}</text>
+            <text class="addr-detail" wx:if="{{form.addressDetail}}">{{form.addressDetail}}</text>
+          </view>
+          <view class="m-btn m-btn-ghost m-btn-sm addr-btn" bindtap="onChooseLocation">
+            <text>{{hasLocation ? '重新选择' : '选择位置'}}</text>
+          </view>
+        </view>
+        <view class="addr-foot">
+          <text class="addr-status {{hasLocation ? 'is-ok' : ''}}">
+            {{hasLocation ? '已记录经纬度，客户端可一键导航' : '未记录经纬度，客户端暂时无法导航'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="m-field {{errors.addressDetail ? 'm-field-error' : ''}}">
+        <view class="m-label">
+          <view class="m-required is-optional"></view>
+          <text>详细地址</text>
+        </view>
+        <input
+          class="m-input"
+          value="{{form.addressDetail}}"
+          data-field="addressDetail"
+          bindinput="onInput"
+          placeholder="如 安徽省淮南市田家庵区…"
+          placeholder-class="m-input-placeholder"
+          maxlength="160"
+        />
+        <view class="m-error-text" wx:if="{{errors.addressDetail}}">{{errors.addressDetail}}</view>
+        <view class="m-hint">可手动补充门牌、楼层、停车入口等细节</view>
+      </view>
+
+      <view class="m-error-text" wx:if="{{errors.addressName}}">{{errors.addressName}}</view>
+    </view>
+
+    <view class="m-bottom-space"></view>
+    <view class="m-bottom-bar">
+      <view class="m-btn m-btn-primary m-flex-1 {{saving ? 'is-loading' : ''}}" bindtap="onSave" hover-class="save-hover">
+        <view class="btn-spinner" wx:if="{{saving}}"></view>
+        <text>{{saving ? '保存中…' : '保存门店信息'}}</text>
+      </view>
+    </view>
+  </block>
+</view>

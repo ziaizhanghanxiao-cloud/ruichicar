@@ -1,0 +1,15 @@
+<view class="doc-page">
+  <view class="ambient"></view>
+  <nav-bar back title="{{title}}" theme="light" />
+
+  <view class="content">
+    <view class="doc-card">
+      <text class="doc-title">{{title}}</text>
+      <text class="doc-date">更新日期：{{updatedAt}}</text>
+      <view class="section" wx:for="{{sections}}" wx:key="title">
+        <text class="section-title">{{item.title}}</text>
+        <text class="paragraph" wx:for="{{item.paragraphs}}" wx:for-item="p" wx:key="*this">{{p}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+<view class="empty {{theme === 'light' ? 'empty-light' : ''}}">
+  <view class="empty-icon-wrap">
+    <view class="empty-halo"></view>
+    <image class="empty-icon" src="/assets/icons/{{icon}}.png" mode="aspectFit" wx:if="{{theme === 'dark'}}" />
+    <image class="empty-icon" src="/assets/icons/{{icon}}-dark.png" mode="aspectFit" wx:else />
+  </view>
+  <text class="empty-title">{{title}}</text>
+  <text class="empty-desc" wx:if="{{desc}}">{{desc}}</text>
+  <view class="empty-action" wx:if="{{actionText}}" bindtap="onAction" hover-class="empty-action-hover">
+    <text>{{actionText}}</text>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<view class="m-page theme-merchant">
+  <nav-bar theme="light" back title="邀请码核销" border />
+  <view class="page-content">
+    <view class="head-card">
+      <text class="page-title">邀请码核销</text>
+      <text class="page-sub">输入客户提供的销售邀请码，核对销售身份与可用卡券；核销会写入操作记录</text>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <text class="label">8位邀请码</text>
+        <input class="code-input" type="text" maxlength="8" value="{{code}}" bindinput="onCodeInput" placeholder="请输入邀请码" />
+      </view>
+      <view class="field">
+        <text class="label">备注（选填）</text>
+        <input class="input" maxlength="255" value="{{remark}}" bindinput="onRemarkInput" placeholder="如：客户王先生，VK70前挡施工" />
+      </view>
+      <view class="error" wx:if="{{error}}">{{error}}</view>
+      <view class="submit-btn" bindtap="onVerify">{{loading ? '核销中…' : '核销邀请码'}}</view>
+    </view>
+
+    <view class="result-card" wx:if="{{result}}">
+      <view class="result-head">
+        <text class="result-title">核销成功</text>
+        <text class="result-sub">{{result.sales.nickname || '未设置昵称'}} · {{result.sales.storeName || '未填写门店'}}</text>
+        <text class="result-log">记录编号 #{{result.logId}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">邀请码</text>
+        <text class="result-value">{{result.sales.inviteCode}}</text>
+      </view>
+      <view class="coupons">
+        <text class="result-label">可用卡券</text>
+        <view class="coupon" wx:for="{{result.coupons}}" wx:key="id">
+          <text class="coupon-name">{{item.productText || item.name}}</text>
+          <text class="coupon-text" wx:if="{{item.showName}}">{{item.name}}</text>
+          <view class="coupon-products" wx:if="{{item.products.length}}">
+            <view class="coupon-product" wx:for="{{item.products}}" wx:key="id" wx:for-item="product">
+              <text class="coupon-product-name">{{product.name}}</text>
+              <text class="coupon-product-price" wx:if="{{product.hasDiscount}}">{{product.originalText}} → {{product.discountedText}}</text>
+              <text class="coupon-product-price" wx:else>{{product.originalText}}</text>
+            </view>
+          </view>
+          <text class="coupon-empty" wx:else>通用优惠，不限定产品</text>
+        </view>
+        <text class="empty" wx:if="{{!result.coupons.length}}">该销售暂无可用卡券</text>
+      </view>
+      <view class="reset-btn" bindtap="onReset">继续核销下一位</view>
+    </view>
+  </view>
+</view>
